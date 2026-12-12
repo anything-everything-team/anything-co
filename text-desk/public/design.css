@@ -1,0 +1,133 @@
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/manrope.woff2") format("woff2");
+}
+:root {
+  --ac-page: #f3f6fd;
+  --ac-text: #19294a;
+  --ac-muted: #536481;
+  --ac-line: #d7dfef;
+  --ac-soft: #f4f7fc;
+  --ac-color: #3056d8;
+  --ac-focus: var(--ac-color);
+  --ink: var(--ac-text);
+  --hairline: var(--ac-line);
+  --hover: #ebf1ff;
+  --accent: #284dc6;
+  --soft-blue: #e0eaff;
+  --safe: #096856;
+  --shadow: 0 8px 23px -11px #173b7724,0 2px 2px #2a498305;
+}
+:root.ac-tool[data-appearance=dark] {
+  --ink: var(--ac-text);
+  --hairline: var(--ac-line);
+  --ac-color: #3b61e2;
+  --accent: #b7caff;
+  --safe: #84e1ca;
+}
+html, body, .ac-brand, select.ac-theme { font-family: Manrope, system-ui, sans-serif; }
+body { min-height: 100vh; font-weight: 500; background: radial-gradient(ellipse 85% 510px at 80% 0%,color-mix(in srgb,#779fff 15%,transparent),transparent); }
+html body header {
+  background: var(--ac-surface);
+  width: 100%;
+  min-height: 76px;
+  padding: 14px max(32px, (100% - 1152px) / 2);
+}
+.ac-brand { font-size: 1.34rem; font-weight: 800; }
+.company { font-size: .84rem; font-weight: 650; }
+select.ac-theme { padding: 9px 12px; font-size: .78rem; color: var(--ac-muted); }
+nav { margin-left: auto; gap: 4px; }
+nav a { padding: 11px 14px; font-weight: 700; font-size: .88rem; border-radius: 11px; }
+nav a[aria-current] { background: var(--soft-blue); color: var(--accent); }
+main { padding-block: 0 30px; }
+.heading { display: grid; grid-template-columns: minmax(0,1fr) 28%; gap: 14px 12px; margin: 0; align-items: start; padding-block: clamp(30px,3.5vw,52px) 28px; }
+.writing { grid-column: 2; grid-row: 1/3; align-self: center; width: 100%; height: auto; margin-block: -16px; }
+html.ac-tool body main #title { font-size: clamp(2.45rem, 4.45vw, 3.65rem); font-weight: 800; letter-spacing: -.06em; }
+.intro { font-size: clamp(.97rem,1.32vw,1.05rem); }
+.privacy { font-weight: 690; color: var(--safe); margin: 0; }
+.layout { gap: 20px; }
+.layout[data-mode=format] { grid-template-columns: minmax(0,1.32fr) minmax(375px,1fr); }
+section, #settings { padding: 22px; box-shadow: var(--shadow); border-radius: 19px; }
+#settings { margin-bottom: 18px; padding-block: 16px; }
+.sheet { padding-top: 15px; }
+.toolbar { margin-bottom: 11px; }
+.toolbar label, h2 { display: flex; align-items: center; gap: 10px; font-weight: 790; font-size: 1.06rem; }
+.toolbar label { font-size: 1.18rem; }
+.toolbar div { gap: 5px; }
+#tool-format h2 svg { width: 28px; height: 28px; border-radius: 8px; padding: 5px; background: #dee9ff; color: #284dc6; stroke-width: 2.1; }
+#tool-format h2:nth-of-type(2) svg { background: #ddf5f0; color: #047159; }
+#tool-format h2:nth-of-type(3) svg { background: #ffefcb; color: #8c4900; }
+h2 { margin-top: 17px; padding-top: 16px; }
+.chips { gap: 7px; }
+.chips button { font-size: .831rem; font-weight: 670; padding: 8px 11px; min-height: 36px; }
+button { font-weight: 700; }
+html.ac-tool button.plain { font-weight: 720; }
+html.ac-tool button:enabled:hover { border-color: var(--accent); color: var(--accent); }
+html.ac-tool #copy:enabled:hover { background: #2343ae; color: white; }
+html.ac-tool #text, html.ac-tool #result {
+  border-radius: 12px;
+  padding: 15px 17px;
+  font: 500 1rem/1.62 Manrope, system-ui, sans-serif;
+  border: 1px solid color-mix(in srgb,var(--ac-line) 80%,var(--ac-muted));
+}
+html.ac-tool #text:focus { border-color: var(--accent); outline: 3px solid var(--soft-blue); outline-offset: 0; }
+html.ac-tool :is(textarea,input)::placeholder { color: var(--ac-muted); }
+#counts, #summary { font-weight: 600; font-variant-numeric: tabular-nums; }
+#export button { min-height: 42px; }
+#undo, #redo { border-radius: 10px; }
+footer { margin-top: 12px; }
+html.ac-tool #reset:hover { color: var(--ac-text); }
+@media (max-width: 1110px) {
+  html body header { padding-block: 12px; }
+  nav { order: 3; width: 100%; }
+  nav a { padding: 10px 14px; }
+  .layout[data-mode=format] { grid-template-columns: minmax(0,1.15fr) minmax(340px,1fr); }
+}
+@media (max-width: 920px) {
+  html body header { padding-inline: 18px; }
+  .heading { gap: 10px; padding-block: 25px 21px; }
+  .layout { gap: 14px; }
+  section, #settings { padding: 15px; }
+  .layout[data-mode=format] { grid-template-columns: minmax(0,1.13fr) minmax(300px,1fr); }
+  .chips button { padding: 8px; font-size: .8rem; }
+  .toolbar label { font-size: 1.06rem; }
+  .toolbar div { gap: 0; }
+  #export button { padding-inline: 8px; font-size: .83rem; }
+}
+@media (max-width: 740px) {
+  .heading { display: block; position: relative; padding-top: 24px; }
+  .writing { width: 100px; position: absolute; right: 0; top: 18px; margin: 0; }
+  html.ac-tool body main #title { max-width: calc(100% - 96px); font-size: clamp(1.75rem,6.9vw,2.4rem); }
+  .intro { font-size: .93rem; margin-block: 15px 10px; }
+  .layout[data-mode=format] { grid-template-columns: minmax(0,1fr); }
+  nav { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  nav a { flex-direction: column; gap: 6px; font-size: clamp(.7rem,3vw,.85rem); padding: 7px; }
+  html.ac-tool #text, html.ac-tool #result { padding: 12px; }
+  .toolbar { margin: 0 0 9px; }
+  .actions { gap: 6px; }
+  .layout[data-mode=format] #export { margin-left: auto; }
+  #settings { margin-bottom: 14px; }
+}
+@media (max-width: 470px) {
+  html body header { padding-inline: 12px; }
+  .ac-brand { font-size: 1.05rem; gap: 7px; }
+  nav a { padding-inline: 5px; }
+  .toolbar button.plain { font-size: .78rem; padding-inline: 5px; }
+  .toolbar label { font-size: .95rem; }
+  .toolbar { margin-right: -5px; }
+  .writing { width: 89px; }
+  #export button { font-size: .78rem; }
+  #undo, #redo { min-width: 33px; padding: 6px; }
+  header select.ac-theme { font-size: .7rem; padding-inline: 4px; }
+  header .company { font-size: .74rem; order: 0; }
+}
+@media (max-width: 385px) {
+  nav { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  nav a { flex-direction: row; font-size: .79rem; justify-content: start; padding-inline: 10px; }
+  header .company { margin-left: auto; }
+  .writing { width: 70px; }
+  html.ac-tool body main #title { max-width: calc(100% - 68px); }
+  .toolbar { flex-direction: column; align-items: start; gap: 0; margin-bottom: 6px; }
+}

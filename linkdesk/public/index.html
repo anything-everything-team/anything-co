@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f5ef">
+  <meta name="theme-color" content="#f3f7f6">
   <meta name="description" content="Shorten a link, send a one-time note, or share a message live.">
   <title>LinkDesk</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 <link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/brand.css"><script src="/theme.js"></script>
+  <link rel="stylesheet" href="/design.css">
 </head>
 <body>
   <header class="topbar">
@@ -18,10 +19,10 @@
         <span>LinkDesk</span>
       </a>
       <nav class="navigation" aria-label="Tools">
-        <a href="/" data-section="links">Short links</a>
-        <a href="/note" data-section="notes">Private notes</a>
-        <a href="/live" data-section="live">Live share</a>
-        <a href="/account/links" data-section="account">My links</a>
+        <a href="/" data-section="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14 14 10m-2-3 2-2a4 4 0 0 1 6 6l-3 3a4 4 0 0 1-5 0m0 3-2 2a4 4 0 0 1-6-6l3-3a4 4 0 0 1 5 0"/></svg>Short links</a>
+        <a href="/note" data-section="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Private notes</a>
+        <a href="/live" data-section="live"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a4 4 0 0 0 0 6m6-6a4 4 0 0 1 0 6M6 5a9 9 0 0 0 0 14M18 5a9 9 0 0 1 0 14M12 11v2"/></svg>Live share</a>
+        <a href="/account/links" data-section="account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></svg>My links</a>
       </nav>
       <div class="account" id="account" hidden>
         <span>Google account</span>
@@ -33,6 +34,7 @@
     <noscript><p>Enable JavaScript to use LinkDesk.</p></noscript>
   </main>
   <footer class="frame footer">
+    <a href="https://main.anything-co.workers.dev/">Anything Co <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
     <a href="/privacy">Privacy</a>
   </footer>
 </body>

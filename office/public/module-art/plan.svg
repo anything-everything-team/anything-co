@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 188">
+  <defs>
+    <g id="box"><rect width="15" height="11" rx="3" fill="#e3ddfa"/></g>
+    <g id="week"><use href="#box"/><use href="#box" x="21"/><use href="#box" x="42"/><use href="#box" x="63"/><use href="#box" x="84"/></g>
+  </defs>
+  <circle fill="#e2dafa" cx="126" cy="95" r="76"/>
+  <g transform="translate(50 41) rotate(-10 60 50)">
+    <rect y="9" width="128" height="104" rx="14" fill="#b9a5f4"/>
+    <rect width="128" height="104" rx="14" fill="#fff"/>
+    <path d="M0 31V14Q0 0 14 0H114Q128 0 128 14V31Z" fill="#8e72df"/>
+    <path d="M22-5V13M105-5V13" stroke="#453587" stroke-width="8" stroke-linecap="round"/>
+    <path d="M46 14H82" stroke="#e9e2ff" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(15 42)"><use href="#week"/><use href="#week" y="19"/><use href="#week" y="38"/>
+      <circle fill="#69c5ad" cx="50" cy="24" r="9"/><path stroke="white" d="M46 24l3 3 5-6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(175 115)">
+    <circle r="36" fill="#f7ae60"/><circle r="36" cy="-5" fill="#ffd37a"/><circle r="28" cy="-5" fill="#fff9e9"/>
+    <path stroke="#34294c" fill="none" stroke-width="4" stroke-linecap="round" d="M0-23V-5L13 3"/>
+    <path stroke="#e8835f" fill="none" stroke-width="2" d="M0-5L-16-16"/><circle fill="#34294c" r="3" cy="-5"/>
+  </g>
+  <path d="M33 40Q34 50 44 51Q34 52 33 62Q32 52 22 51Q32 50 33 40M200 36Q201 46 211 47Q201 48 200 58Q199 48 189 47Q199 46 200 36" fill="#8e72df"/>
+  <path d="M34 120l-12 9M41 130l-7 14" stroke="#7f63c7" stroke-width="3" stroke-linecap="round"/>
+</svg>

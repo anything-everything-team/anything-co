@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#18372d">
+  <meta name="theme-color" content="#3959dd">
   <meta name="description" content="Projects, office documents, team communication, CRM, and files in one Anything Co workspace.">
   <title>Anything Co Office</title>
-  <link rel="icon" href="/mark.png">
+  <link rel="icon" href="/office-mark.svg">
   <link rel="stylesheet" href="/office.css">
   <link rel="stylesheet" href="/workspace.css">
   <link rel="stylesheet" href="/office-ai.css">
@@ -22,6 +22,8 @@
   <link rel="stylesheet" href="/meeting-notes.css">
   <link rel="stylesheet" href="/automation.css">
   <link rel="stylesheet" href="/support.css">
+  <link rel="stylesheet" href="/module-design.css">
+  <link rel="stylesheet" href="/office-home.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body>
@@ -29,65 +31,75 @@
 <div id="landing" hidden>
   <header class="landing-bar landing-wrap">
     <a href="/" class="brand" aria-label="Anything Co Office">
-      <img src="/mark.png" width="40" height="40" alt="">
+      <img src="/office-mark.svg" width="38" height="38" alt="">
       <span>Anything Co <strong>Office</strong></span>
     </a>
-    <a class="landing-parent" href="https://main.anything-co.workers.dev/">
-      Anything Co home <span class="office-icon" aria-hidden="true">arrow_outward</span>
-    </a>
+    <nav aria-label="Office links">
+      <a class="landing-parent" href="https://main.anything-co.workers.dev/">
+        Anything Co home <span class="office-icon" aria-hidden="true">arrow_outward</span>
+      </a>
+    </nav>
   </header>
   <main class="landing-wrap" id="main-content">
     <section class="landing-hero">
       <div class="landing-intro">
-        <p class="landing-kicker"><span class="office-icon" aria-hidden="true">space_dashboard</span> Your team workspace</p>
-        <h1>Give your team <em>one place</em> to work.</h1>
-        <p class="landing-description">Plan projects, create documents, talk to your team, and manage customers from one workspace.</p>
+        <p class="landing-kicker"><span class="office-icon" aria-hidden="true">space_dashboard</span> Team workspace</p>
+        <h1>One place for<br> <em>teamwork.</em></h1>
+        <p class="landing-description">Plan projects, write together, and go from a meeting to a finished task in Anything Co Office.</p>
         <div class="landing-actions">
-          <button class="primary" id="login">Continue with Google <span class="office-icon" aria-hidden="true">arrow_forward</span></button>
-          <a class="secondary link-button" href="/#demo/overview">Explore the demo</a>
+          <button class="primary" id="login">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="#4285F4" d="M22.6 12.3c0-.8-.08-1.51-.21-2.23H12v4.24h5.96a5.1 5.1 0 0 1-2.21 3.34v2.77h3.56c2.09-1.93 3.29-4.77 3.29-8.12Z"/>
+              <path fill="#34A853" d="M12 23c2.98 0 5.48-.99 7.31-2.58l-3.56-2.77c-.98.66-2.23 1.05-3.75 1.05a6.59 6.59 0 0 1-6.19-4.53H2.14v2.85A11 11 0 0 0 12 23Z"/>
+              <path fill="#FBBC05" d="M5.81 14.17a6.85 6.85 0 0 1 0-4.34V6.98H2.14a11 11 0 0 0 0 10.04Z"/>
+              <path fill="#EA4335" d="M12 5.3c1.63 0 3.08.56 4.24 1.66l3.16-3.15A10.62 10.62 0 0 0 12 1a11 11 0 0 0-9.86 5.98l3.67 2.85A6.59 6.59 0 0 1 12 5.3Z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <a class="link-button demo-link" href="/#demo/overview">Explore the demo<span class="office-icon" aria-hidden="true">arrow_forward</span></a>
         </div>
         <p id="landing-status" role="status"></p>
       </div>
-      <div class="landing-visual">
-        <img class="landing-photo" src="/studio.webp" alt="" width="1024" height="768" fetchpriority="high">
-        <a class="preview-card" href="/#demo/overview">
-          <span class="preview-head">
-            <span class="preview-mark office-icon" aria-hidden="true">dashboard</span>
-            <span><strong>Studio workspace</strong><small>Team overview</small></span>
-            <span class="office-icon preview-arrow" aria-hidden="true">arrow_outward</span>
-          </span>
-          <span class="preview-metrics">
-            <span><small>Open tasks</small><strong>3</strong></span>
-            <span><small>Active projects</small><strong>1</strong></span>
-          </span>
-        </a>
-      </div>
+      <img class="landing-scene" src="/studio-scene.svg" alt="" width="720" height="500" fetchpriority="high">
     </section>
-    <nav class="landing-tools" aria-label="Try the workspace tools">
-      <a href="/#demo/projects">
-        <span class="feature-mark office-icon" aria-hidden="true">view_kanban</span>
-        <span><strong>Plan work</strong><small>Projects, calendars, and deadlines</small></span>
-        <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
-      </a>
-      <a href="/#demo/docs">
-        <span class="feature-mark office-icon" aria-hidden="true">description</span>
-        <span><strong>Create together</strong><small>Documents, spreadsheets, and files</small></span>
-        <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
-      </a>
-      <a href="/#demo/crm">
-        <span class="feature-mark office-icon" aria-hidden="true">support_agent</span>
-        <span><strong>Help customers</strong><small>Sales follow-ups and support tickets</small></span>
-        <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
-      </a>
-    </nav>
+    <section class="landing-picks">
+      <header><h2>Explore Office</h2><button id="open-directory" class="secondary" aria-haspopup="dialog"><span class="office-icon" aria-hidden="true">apps</span> All tools</button></header>
+      <nav class="landing-tools" aria-label="Try the workspace tools">
+        <a href="/#demo/projects" data-tool="projects">
+          <span class="feature-mark office-icon" aria-hidden="true">view_kanban</span>
+          <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
+          <strong>Projects</strong><small>Plan work and track deadlines</small>
+        </a>
+        <a href="/#demo/docs" data-tool="docs">
+          <span class="feature-mark office-icon" aria-hidden="true">description</span>
+          <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
+          <strong>Documents</strong><small>Write, edit, and share drafts</small>
+        </a>
+        <a href="/#demo/meetings" data-tool="meetings">
+          <span class="feature-mark office-icon" aria-hidden="true">video_call</span>
+          <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
+          <strong>Meetings</strong><small>Start a call and take notes</small>
+        </a>
+        <a href="/#demo/ai" data-tool="ai">
+          <span class="feature-mark office-icon ai-mark" aria-hidden="true"></span>
+          <span class="office-icon feature-arrow" aria-hidden="true">arrow_outward</span>
+          <strong>Anything AI</strong><small>Summarize notes and plan tasks</small>
+        </a>
+      </nav>
+    </section>
+    <dialog id="office-directory" aria-labelledby="directory-name">
+      <header><h2 id="directory-name">Explore the Office demo</h2>
+      <form method="dialog"><button aria-label="Close tools"><span class="office-icon" aria-hidden="true">close</span></button></form></header>
+      <div id="directory-grid"></div>
+    </dialog>
   </main>
 </div>
 <div id="shell" class="shell" hidden>
   <div id="rail-backdrop" hidden aria-hidden="true"></div>
   <aside id="rail" class="rail" aria-label="Workspace navigation">
-    <a class="brand shell-brand" href="/"><img src="/mark.png" width="36" height="36" alt=""><span>Anything Co <strong>Office</strong></span></a>
+    <a class="brand shell-brand" href="/"><img src="/office-mark.svg" width="36" height="36" alt=""><span>Anything Co <strong>Office</strong></span></a>
     <div class="rail-picker">
-      <span class="office-icon" aria-hidden="true">work_outline</span>
+      <span id="workspace-initial" aria-hidden="true"></span>
       <label class="visually-hidden" for="space-switch">Choose workspace</label>
       <select id="space-switch"></select>
     </div>
@@ -97,13 +109,16 @@
   <div class="workspace">
     <header class="workspace-bar">
       <div class="row bar-left">
-        <button id="menu" class="secondary" aria-expanded="false" aria-controls="rail" type="button"><span class="office-icon" aria-hidden="true">menu</span><span>Menu</span></button>
+        <button id="collapse-nav" aria-controls="rail" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true">
+          <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+        <button id="menu" class="secondary" aria-expanded="false" aria-controls="rail" type="button"><span class="office-icon" aria-hidden="true">menu</span><span class="visually-hidden">Menu</span></button>
         <span class="breadcrumb"><span id="breadcrumb"></span><span id="breadcrumb-divider" class="office-icon" aria-hidden="true">chevron_right</span><strong id="view-name"></strong></span>
       </div>
       <button id="workspace-launcher" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
         <span class="office-icon search-icon" aria-hidden="true">search</span><span>Find anything</span><kbd class="search-key" aria-hidden="true">Ctrl K</kbd>
       </button>
-      <div class="row account-tools"><button id="profile" class="avatar" type="button" aria-label="Your profile"></button><button class="secondary" id="logout">Sign out</button></div>
+      <div class="row account-tools"><a id="quick-ai" href="/#demo/ai" aria-label="Anything AI" title="Anything AI"><span class="office-icon ai-mark" aria-hidden="true"></span><span>AI</span></a><button id="profile" class="avatar" type="button" aria-label="Your profile"></button><button class="secondary" id="logout">Sign out</button></div>
     </header>
     <main id="workspace-main" tabindex="-1"><div id="content"></div></main>
   </div>

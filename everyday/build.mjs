@@ -20,7 +20,7 @@ for(const [route,title,desc] of tools) {
   await writeFile("public/"+route+"/index.html",page(title,`<h1>${title}</h1><p class="intro">${desc}</p><section class="tool-form" id="editor"></section><p id="status" role="status"></p><section id="output" aria-label="${title} output"></section>`,`<script src="/${route}.js" defer></script>`))
 }
 await build({entryPoints:tools.map(([route])=>"src/"+route+".js"),bundle:true,outdir:"public",platform:"browser",format:"iife",target:"es2022"})
-const assets=["/","/style.css","/brand.css","/theme.js","/tools.css","/offline.js","/manifest.webmanifest","/logo.png","/icon.png",
+const assets=["/","/style.css","/brand.css","/theme.js","/tools.css","/suite.css","/manrope.woff2","/scene.svg","/offline.js","/manifest.webmanifest","/logo.png","/icon.png",
   ...tools.flatMap(([route])=>["/"+route+"/","/"+route+".js"])]
 const rev=createHash("sha256")
 for(const asset of assets)rev.update(await readFile("public"+asset+(asset.endsWith("/")?"index.html":"")))

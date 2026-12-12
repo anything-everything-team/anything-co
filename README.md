@@ -1,6 +1,6 @@
 # Anything Co
 
-This private repository holds 28 independently deployable Cloudflare Workers. Start with [the directory](https://main.anything-co.workers.dev/), [Office](https://office.anything-co.workers.dev/) or [Anything AI](https://ai.anything-co.workers.dev/). Each folder has its own `wrangler.json`.
+This repository holds 28 independently deployable Cloudflare Workers. Start with [the directory](https://main.anything-co.workers.dev/), [Office](https://office.anything-co.workers.dev/) or [Anything AI](https://ai.anything-co.workers.dev/). Each folder has its own `wrangler.json`.
 
 ## Run one site
 
@@ -56,6 +56,7 @@ Work on a separate branch and keep changes scoped to the relevant app. In a revi
 
 - Browser assets are in `public/` or `anything-co/site/`. Worker handlers are in `src/`. The [brand kit](brand-kit/) supplies shared styling, icons and sharing helpers.
 - For `everyday` and `data-desk`, run `npm ci` then `npm run build` inside the app after source changes. For generated pages elsewhere, run that folder’s `make-pages.mjs`, `pages.mjs` or `expansion-pages.mjs` with Node from the app directory. Review regenerated files.
+- To update the shared illustrations and layout, edit `brand-kit/suites/` for the six tool collections or `scripts/utility-design.mjs` for the standalone utilities. Regenerate the affected assets with `node brand-kit/suites/sync.mjs` or `node scripts/utility-design.mjs`. Rebuild Everyday after changing its assets so that the offline cache picks them up.
 - For directory changes, check both `anything-co/src/default.json` and the owner-edited content in D1. Defaults apply to new installations. Preserve owner edits when adding a migration.
 - The following examples check a bundle without deploying and exercise AI and Office using fixtures and local databases. Additional tests live in [checks](checks/) and [office-checks](office-checks/). Check the target origin before running browser or integration tests.
 
@@ -66,7 +67,7 @@ node checks/office-meeting-notes.mjs
 node office-checks/files-integration.mjs
 ```
 
-For browser tests, install Python Playwright and Chromium. Run `python checks/office-ai-browser.py` to test the editor and task flows with fixtures. To test the standalone interface without contacting the provider, start `node scripts/site.mjs dev ai 3048` and run `python checks/ai-browser.py` in a second terminal. The optional `--live` flag on that test sends sample text to production and consumes a small amount of the shared quota.
+For browser tests, install Python Playwright and Chromium. With Office running on port 3000, run `python checks/office-design.py` and `python checks/office-upgrade-browser.py` to check responsive layouts, the workspace overview and navigation. Run `python checks/office-ai-browser.py` to test the editor and task flows with fixtures. To test the standalone interface without contacting the provider, start `node scripts/site.mjs dev ai 3048` and run `python checks/ai-browser.py` in a second terminal. The optional `--live` flag on that test sends sample text to production and consumes a small amount of the shared quota.
 
 ## AI and identity
 

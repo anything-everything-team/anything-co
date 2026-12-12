@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 60" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#488aaa"/><stop offset="1" stop-color="#17416d"/></linearGradient>
+    <g id="spruce">
+      <path fill="#1c3948" d="M5 11h2v7H5z"/>
+      <path fill="#186561" d="M5 0h2v3h2v3h1v2H9v2h2v2h1v2H0v-2h1v-2h2V8H2V6h1V3h2Z"/>
+      <path fill="#59ba8c" d="M5 0h2v3H5v3H4v2H2V6h1V3h2ZM4 9h2v2H4v2H1v-1h1v-2h2Z"/>
+    </g>
+    <g id="ripples" fill="#81dcdf"><path d="M0 0h8v1H0Zm10 0h2v1h-2ZM7 3h12v1H7Z"/></g>
+  </defs>
+  <path fill="url(#water)" d="M0 0h108v60H0z"/>
+  <path fill="#24536a" d="M0 0h61v4h-9v4H39v3H29v4H18v9H0ZM108 17H98v5h-8v6h-6v10h9v6h15Z"/>
+  <path fill="#357462" d="M0 0h57v3h-9v3H36v3H25v4H15v9H0ZM108 16H98v5h-8v6h-5v8h10v6h13Z"/>
+  <path fill="#92d795" d="M0 0h54v2H43v2h-9v3H22v4H12v8H0ZM108 19H99v5h-7v4h-4v5h8v5h12Z"/>
+  <use href="#spruce" x="2" y="-3"/><use href="#spruce" x="16" y="-8"/><use href="#spruce" x="93" y="13"/><use href="#spruce" x="101" y="19"/>
+  <path fill="#1c495f" d="M29 39h45v2h-5v2H34v-2h-5Z"/>
+  <path fill="#e8edff" d="m33 32 22-22 20 22H33Z"/>
+  <path fill="#8dace0" d="m55 10 6 23H47Z"/>
+  <path fill="#f7d584" d="m25 25 29 7 26-9-13 17H39Z"/>
+  <path fill="#fff4c9" d="m25 25 29 7-15 8Z"/>
+  <path fill="#ff996d" d="m54 32 26-9-13 17Z"/>
+  <use href="#ripples" x="65" y="10"/><use href="#ripples" x="10" y="43"/><use href="#ripples" x="69" y="47"/><use href="#ripples" x="36" y="52"/>
+  <path fill="#ffd398" d="M44 44h6v1h-6Zm8 0h13v1H52Zm-5 3h11v1H47Z"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160">
+  <defs>
+    <linearGradient id="paper" x2=".75" y2="1"><stop stop-color="#fffef4"/><stop offset="1" stop-color="#95ffcf"/></linearGradient>
+    <path id="spark" d="M0-10Q1-1 9 0 1 1 0 10-1 1-9 0-1-1 0-10Z"/>
+  </defs>
+  <path d="M-10 68Q55 160 100 118C139 80 92 76 94 108S138 152 179 107" stroke="#a5e5cb" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 7" fill="none"/>
+  <g fill="#fadd78"><use href="#spark" x="94" y="40"/><use href="#spark" transform="translate(306 83) scale(1.4)"/><use href="#spark" transform="translate(145 123) scale(.52)"/></g>
+  <g fill="#88efc0"><use href="#spark" transform="translate(339 25) scale(.64)"/><use href="#spark" transform="translate(281 123) scale(.57)"/><circle cx="63" cy="58" r="2.5"/><circle cx="305" cy="38" r="3"/></g>
+  <g stroke="#082838" stroke-width="2.7" stroke-linejoin="round">
+    <path d="m135 66 145-50-43 128-33-30-28 18-1-49Z" fill="#062f39" opacity=".5" stroke="none"/>
+    <path d="m131 59 146-48-44 124-36-30-20 21-2-47Z" fill="url(#paper)"/>
+    <path d="m131 59 44 20 102-68Z" fill="#f9fff0"/>
+    <path d="m175 79 102-68-94 81-6 34Z" fill="#34c799"/>
+    <path d="m177 126 20-21-14-13Z" fill="#158879"/>
+    <path d="m183 92 94-81-44 124Z" fill="url(#paper)"/>
+  </g>
+  <g fill="none" stroke="#a6ddce" stroke-width="2" stroke-linecap="round"><path d="m125 90 21-11m-5 18 17-11m3-53 23-7"/><path opacity=".5" d="m296 137 34-18m18-10 23-12M5 55l24-8m307 21 26-11"/></g>
+</svg>

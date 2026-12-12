@@ -206,7 +206,7 @@ function entry(label,detail,url){
 }
 async function overview(root,app){
  root.className="workspace-overview"
- const header=title(root,app.space.name,"Keep up with your work, calendar, and team.")
+ const header=title(root,app.space.name)
  header.classList.add("workspace-hero")
  const dateLabel=element("p",new Intl.DateTimeFormat(undefined,{weekday:"long",month:"long",day:"numeric"}).format(new Date()))
  dateLabel.className="workspace-today"
@@ -218,7 +218,7 @@ async function overview(root,app){
  ask.prepend(icon("ai-mark"))
  const actions=element("div");actions.className="row"
  actions.append(ask,action)
- header.append(actions)
+ header.firstElementChild.append(actions)
  const [projects,tasks,events,deals,calendar]=await Promise.all([
    ...["project","task","event","crm-deal"].map(app.list),import("/team-recurrence.js")
  ])
@@ -240,21 +240,46 @@ async function overview(root,app){
  }
  const grid=element("div");grid.className="home-grid"
  const work=overviewPanel("Work to do","tasks","Task board",app),workList=element("ul");workList.className="overview-list"
+ const tally=element("div");tally.className="overview-tally"
+ const completed=tasks.length-unfinished.length
+ const track=element("progress")
+ track.max=tasks.length||1;track.value=completed
+ track.setAttribute("aria-label","All workspace tasks completed")
+ tally.append(element("span",completed+" of "+tasks.length+" complete"),track)
+ if(tasks.length)work.append(tally)
  const ordered=unfinished.slice().sort((a,b)=>String(a.data.dueDate||"9999").localeCompare(String(b.data.dueDate||"9999")))
  const projectNames=new Map(projects.map(project=>[project.id,project.title]))
  for(const task of ordered.slice(0,5)){
-   const row=element("li"), marker=icon("task_alt"), detail=element("span")
+   const row=element("li"), detail=element("span")
    const route=link("",app.link("tasks",task.id),"overview-row")
-   marker.classList.add("row-icon")
    const project=projectNames.get(task.data.projectId),due=task.data.dueDate?formattedDate(task.data.dueDate):""
    detail.append(element("strong",task.title),element("small",[project,due?"Due "+due:""].filter(Boolean).join(" · ")))
    const stage=element("span",task.data.stage||"To do");stage.className="task-stage"
    stage.dataset.stage=task.data.stage||"To do"
-   route.append(marker,detail,stage);row.append(route);workList.append(row)
+   if(app.canEdit){
+     const done=nodeButton("",async()=>{
+       await app.update(task,task.title,{...task.data,stage:"Done"})
+       if(app.controller.signal.aborted)return
+       const scroll=window.scrollY
+       await renderCurrent()
+       if(active?.space.id===app.space.id&&active.view==="overview"){
+         window.scrollTo(0,scroll)
+         const next=el("content").querySelector(".task-tick")??el("content").querySelector(".overview-panel-heading a")
+         next?.focus({preventScroll:true})
+         showNotice("Task marked done.")
+       }
+     },"task-tick")
+     done.title="Mark done: "+task.title
+     done.setAttribute("aria-label",done.title)
+     done.append(icon("check_circle"))
+     row.append(done)
+   }
+   route.append(detail,stage);row.append(route);workList.append(row)
  }
  work.append(ordered.length?workList:overviewEmpty("No open tasks yet.","task_alt"))
- grid.append(work,calendarPanel(app,calendar,events,future,now))
- root.append(cards,pinsPanel(app),grid,projectsPanel(app,activeProjects,tasks))
+ work.classList.add("overview-tasks")
+ grid.append(work,calendarPanel(app,calendar,events,future,now),projectsPanel(app,activeProjects,tasks),pinsPanel(app))
+ root.append(cards,grid)
 }
 
 function drawPins(container,app){
@@ -375,6 +400,7 @@ function overviewEmpty(message,glyph){
 }
 
 async function myWork(root,app){
+ root.className="personal-view"
  const header=title(root,"My work","See your assigned tasks and take care of what’s due next.")
  const actions=element("div");actions.className="row"
  const plan=nodeButton("Plan with AI",async()=>{
@@ -445,6 +471,7 @@ async function myWork(root,app){
 }
 
 async function activity(root,app){
+ root.className="activity-view"
  const header=title(root,"Activity","Share an announcement and see what changed across your workspace.")
  const announcements=panel("Announcements")
  const latest=panel("Recent changes"),feed=element("ul")
@@ -535,6 +562,7 @@ function clipboard(value){
  return navigator.clipboard.writeText(value).then(()=>showNotice("Invitation link copied.")).catch(()=>prompt("Copy the invitation link",value))
 }
 async function people(root,app){
+ root.className="members-view"
  const heading=title(root,"People and access","Invite teammates and manage what they can open or edit.")
  heading.append(link("Open time off",app.link("leave"),"secondary link-button"))
  const layout=element("div");layout.className="access-stack"
@@ -603,30 +631,105 @@ function currentRoute(){
  if(account&&spaces.length)return {id:spaces[0].id,view:"overview"}
  return {}
 }
+// Keep the landing page's direct demo links in sync with workspace navigation.
+for(const [group,views] of groups){
+ const section=element("section")
+ section.append(element("h3",group))
+ for(const [id,label] of views){
+   const anchor=link(label,"/#demo/"+id)
+   anchor.dataset.tool=id
+   anchor.prepend(icon(toolIcons[id]))
+   anchor.onclick=()=>el("office-directory").close()
+   section.append(anchor)
+ }
+ el("directory-grid").append(section)
+}
+el("open-directory").onclick=()=>el("office-directory").showModal()
+
 function showLanding(message=""){
+ el("office-directory").close()
  workspaceNavigator.close(false)
+ document.title="Anything Co Office"
  el("landing").hidden=false
+ setMenu(false)
  el("shell").hidden=true
  el("landing-status").textContent=message
 }
 function setMenu(open){
  el("rail").classList.toggle("open",open)
+ document.querySelector(".workspace").inert=open
+ el("workspace-dock").inert=open
  el("rail-backdrop").hidden=!open
  el("menu").setAttribute("aria-expanded",String(open))
 }
+const foldedGroups=new Set()
+const desktop=matchMedia("(min-width: 781px)")
+let compact=false
+try{compact=localStorage.getItem("ac.office.compact")==="1"}catch{}
+function applySidebar(){
+ const small=desktop.matches&&compact
+ el("shell").classList.toggle("is-compact",small)
+ for(const section of el("navigation").querySelectorAll(".nav-stack")){
+   section.hidden=!small&&section.previousElementSibling.getAttribute("aria-expanded")==="false"
+ }
+ const toggle=el("collapse-nav")
+ toggle.setAttribute("aria-expanded",String(!small))
+ toggle.title=small?"Expand sidebar":"Collapse sidebar"
+ toggle.setAttribute("aria-label",toggle.title)
+}
+el("collapse-nav").onclick=()=>{
+ compact=!compact
+ try{localStorage.setItem("ac.office.compact",compact?"1":"0")}catch{}
+ applySidebar()
+}
+desktop.addEventListener("change",applySidebar)
+applySidebar()
 function workspaceShell(space,view,demo){
  el("shell").hidden=false;el("landing").hidden=true
- const nav=el("navigation");nav.replaceChildren()
+ const nav=el("navigation")
+ const before=nav.scrollTop
+ nav.replaceChildren()
+ el("workspace-initial").textContent=space?initials(space.name):"+"
+ el("quick-ai").hidden=!space||view==="ai"
+ if(space)el("quick-ai").href="/#"+space.id+"/ai"
+ el("shell").dataset.view=view||""
+ document.title=(names.get(view)??"Workspaces")+" · Anything Co Office"
  if(space){
   for(const [heading,views] of groups){
-   const label=element("p",heading);label.className="group";nav.append(label)
+   const label=element("button",heading);label.className="group";label.type="button"
+   const stack=element("div");stack.className="nav-stack"
+   stack.id="section-"+heading.toLowerCase()
+   label.setAttribute("aria-controls",stack.id)
+   label.append(icon("chevron_right"))
+   function unfold(){
+     stack.hidden=!el("shell").classList.contains("is-compact")&&foldedGroups.has(heading)
+     label.setAttribute("aria-expanded",String(!foldedGroups.has(heading)))
+   }
+   if(views.some(([id])=>id===view))foldedGroups.delete(heading)
+   label.onclick=()=>{
+     if(stack.hidden)foldedGroups.delete(heading)
+     else foldedGroups.add(heading)
+     unfold()
+   }
+   unfold()
+   nav.append(label,stack)
    for(const [id,name] of views){
      const anchor=link(name,"/#"+space.id+"/"+id)
      anchor.prepend(icon(toolIcons[id]))
+     anchor.setAttribute("aria-label",name)
      if(id===view)anchor.setAttribute("aria-current","page")
-     nav.append(anchor)
+     anchor.dataset.tool=id
+     anchor.title=name
+     stack.append(anchor)
    }
   }
+ }
+ nav.scrollTop=before
+ const current=nav.querySelector('[aria-current=page]')
+ if(current&&nav.offsetHeight){
+   const rect=current.getBoundingClientRect(), bounds=nav.getBoundingClientRect()
+   if(rect.bottom>bounds.bottom)nav.scrollTop+=rect.bottom-bounds.bottom+15
+   if(rect.top<bounds.top)nav.scrollTop+=rect.top-bounds.top-34
  }
  const select=el("space-switch")
  select.replaceChildren(...(spaces.length?spaces:[{id:"",name:"Choose a workspace"}]).map(item=>new Option(item.name,item.id)),new Option("Explore demo","demo"))
@@ -639,6 +742,7 @@ function workspaceShell(space,view,demo){
  el("logout").textContent=demo?"Exit demo":"Sign out"
  el("logout").hidden=!account&&!demo
  el("workspace-launcher").hidden=!space
+ el("workspace-main").setAttribute("aria-label",names.get(view)??"Workspaces")
  const dock=el("workspace-dock")
  dock.hidden=!space
  if(space){
@@ -720,7 +824,7 @@ function closeMenu(){
 }
 el("menu").onclick=()=>{
  setMenu(true)
- const selected=el("navigation").querySelector('[aria-current="page"]')??el("space-switch")
+ const selected=el("navigation").querySelector('.nav-stack:not([hidden]) [aria-current="page"]')??el("space-switch")
  selected.focus()
 }
 el("rail-backdrop").onclick=closeMenu
@@ -751,6 +855,7 @@ document.addEventListener("keydown",event=>{
  workspaceNavigator.open(focused===document.body?el("workspace-launcher"):focused)
 })
 window.addEventListener("hashchange",()=>{
+ window.scrollTo(0,0)
  const join=location.hash.match(/^#join=([a-f0-9]{64})$/)
  if(join)sessionStorage.setItem(inviteKey,join[1])
  void renderCurrent()

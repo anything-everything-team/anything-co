@@ -13,13 +13,6 @@ button.ai-trigger, .ai-office button, .ai-office a {
   gap: .42rem;
 }
 button.ai-trigger .ai-mark { font-size: 1rem; color: var(--brand); }
-.workspace-hero .hero-ai {
-  color: #fff;
-  border: 1px solid #e8ffeb6e;
-  background: #112c2359;
-}
-.workspace-hero .hero-ai:hover { background: #103529; }
-.workspace-hero .hero-ai .ai-mark { color: #c5edc8; }
 .ai-office {
   margin: 0 auto;
   width: min(100%, 880px);

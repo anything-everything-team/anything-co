@@ -223,7 +223,7 @@ export async function mountChat(root,app) {
     message.append(node("p",{class:"comm-message-text",text:removed?"Message removed":row.body}))
     return node("li",{class:"comm-message"+(removed?" comm-removed":"")+(own?" comm-own":"")+
       (highlighted===row.number?" comm-highlighted":""),"data-message":row.number,tabIndex:-1},
-      node("div",{class:"comm-avatar",text:initials||"?", "aria-hidden":"true"}),
+      node("div",{class:"comm-avatar","data-tone":(initials.charCodeAt(0)||0)%3,text:initials||"?", "aria-hidden":"true"}),
       message,
       controls)
   }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 180">
+  <defs>
+    <linearGradient id="paper" x1=".3" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3eeff"/></linearGradient>
+    <linearGradient id="blue" x1=".35" x2=".55" y2="1"><stop stop-color="#6e93ff"/><stop offset="1" stop-color="#2b50e2"/></linearGradient>
+    <linearGradient id="mint" x1=".25" x2=".4" y2="1"><stop stop-color="#72efc0"/><stop offset="1" stop-color="#22b99a"/></linearGradient>
+    <linearGradient id="coral" x1=".4" x2=".6" y2="1"><stop stop-color="#ff9469"/><stop offset="1" stop-color="#fc5641"/></linearGradient>
+    <path id="star" d="M0-14Q1-2 13 0Q1 2 0 14Q-1 2-13 0Q-1-2 0-14Z"/>
+  </defs>
+  <ellipse cx="163" cy="158" rx="113" ry="12" fill="#769be8" opacity=".22"/>
+  <path d="M58 133 92 62 150 45 210 63 269 43 280 123 212 155 142 134 51 159Z" fill="#607dcc"/>
+  <path d="M51 153 92 56 150 39 210 57 269 37 280 117 212 149 142 128Z" fill="url(#paper)"/>
+  <path d="M142 128 150 39 210 57 212 149Z" fill="#c3d8ff"/>
+  <path d="M64 141 91 80 122 83 110 101 114 127Z" fill="url(#blue)"/>
+  <path d="M142 76 144 48 98 61 93 73Z" fill="url(#mint)"/>
+  <path d="M148 122 151 94 181 100 178 130Z" fill="url(#blue)"/>
+  <path d="M210 76 263 52 272 114 216 138 213 116 230 103 224 89 210 92Z" fill="#a6c7ff"/>
+  <path d="m255 72 12 4 5 38-56 24-3-22 17-13-6-14Z" fill="url(#mint)"/>
+  <path d="M121 114Q136 108 137 90C139 62 156 68 172 82Q196 106 211 89L238 67" stroke-linecap="round" fill="none" stroke="#1c315f" stroke-dasharray="4 8" stroke-width="3.5"/>
+  <ellipse cx="121" cy="115" rx="14" ry="7" fill="#24396e" opacity=".24"/>
+  <g transform="translate(122 75) rotate(-7)">
+    <defs><path id="pin" d="M-31-9a31 31 0 1 1 62 0Q31 9 0 41Q-31 9-31-9Z"/></defs>
+    <use href="#pin" fill="#c94339"/>
+    <use href="#pin" x="-4" y="-4" fill="url(#coral)"/>
+    <circle cx="-4" cy="-13" r="13" fill="#fff4e8"/>
+    <circle cx="-6" cy="-14" r="11.5" fill="#fff"/>
+  </g>
+  <path d="M235 22v51" stroke="#24396e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M235 22Q243 14 257 21T278 20L274 42Q265 49 255 43T235 44Z" fill="#ffb522"/>
+  <path d="M235 22Q243 14 257 21L255 43Q242 38 235 44Z" fill="#ffcf54"/>
+  <use href="#star" x="65" y="50" fill="#ffb522"/>
+  <use href="#star" x="289" y="136" fill="#23bd9e"/>
+  <use href="#star" x="190" y="23" fill="#5477ff"/>
+  <circle cx="40" cy="110" r="4" fill="#8aaaff"/><circle cx="300" cy="66" r="3" fill="#ff745d"/>
+</svg>

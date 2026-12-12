@@ -13,7 +13,7 @@
   apply()
   system.addEventListener("change", apply)
   document.addEventListener("DOMContentLoaded", () => {
-    const header = document.querySelector(".topbar-inner, header")
+    const header = document.querySelector(".topbar-inner") || document.querySelector("header")
     const main = document.querySelector("main")
     if (!header || !main) return
     if (!main.id) main.id = "main-content"

@@ -1,3 +1,25 @@
 .publication article{padding:14px;background:var(--ac-surface);border:1px solid var(--ac-line);border-radius:10px}.publication p{white-space:pre-wrap}.publication img{width:min(100%,620px);max-height:550px;object-fit:contain;display:block}
 @media print{.publication article{break-inside:avoid;background:white;color:black}.publication{width:100%}}
 .neighborhood-frame{border:1px solid var(--ac-line);border-radius:10px;width:100%;min-height:410px;margin:12px 0;background:white}
+
+@media screen {
+  .ac-tool main:has(.publication) { display: block; }
+  .ac-tool main:has(.publication)::before, .ac-tool main:has(.publication)::after { display: none; }
+  .ac-tool main:has(.publication) h1 {
+    padding: clamp(26px, 5vw, 48px);
+    margin-bottom: 22px;
+    background: var(--hero);
+    border-radius: var(--corner);
+  }
+  .ac-tool .publication article {
+    padding: clamp(22px, 4vw, 36px);
+    margin: 18px 0;
+    border-radius: var(--corner);
+    box-shadow: var(--shadow);
+  }
+  .ac-tool .publication h2 { font-size: 1.5rem; letter-spacing: -.035em; }
+  .ac-tool .publication time { color: var(--ac-muted); font-size: .9rem; }
+  .ac-tool .publication img { margin-block: 16px; border-radius: 12px; }
+  .ac-tool .publication a, .ac-tool main:has(.publication) > p a { color: var(--active-ink); }
+  .ac-tool main:has(.publication) #print { padding: 10px 16px; border-radius: 11px; }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 236" width="392" height="236">
+<defs>
+  <path id="glint" d="M0-13C2-4 4-2 13 0 4 2 2 4 0 13-2 4-4 2-13 0-4-2-2-4 0-13Z" />
+  <pattern id="halftone" height="8" width="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.35" fill="#dc8548"/></pattern>
+</defs>
+<path d="M43 153C25 100 73 54 127 44 171 36 177 6 239 18 296 30 293 60 328 81 382 113 353 183 322 196S278 203 224 212C150 224 64 216 43 153Z" fill="#ffe8d9"/>
+<path d="M88 183Q43 131 96 108T193 78C248 66 254 94 270 65S311 17 337 60" stroke="#dc8548" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+<path d="M284 145h68v53h-68zM53 67h41v47H53z" fill="url(#halftone)" opacity=".45"/>
+<use href="#glint" x="57" y="44" fill="#49b899"/><use href="#glint" transform="translate(335 90) scale(.7)" fill="#dc8548"/>
+<circle cx="317" cy="39" r="5" fill="#dc8548"/>
+<circle cx="43" cy="171" r="5" fill="#49b899"/>
+<g stroke="#172745" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+
+<g transform="rotate(-12 165 134)">
+  <rect x="89" y="47" width="152" height="166" rx="10" fill="#ff9960"/>
+  <rect x="101" y="36" width="152" height="166" rx="10" fill="#ffdb7b"/>
+</g>
+<g transform="rotate(8 185 117)">
+  <path d="M120 27Q120 17 130 17H233L269 52V187Q269 199 257 199H131Q120 199 120 188Z" fill="#fffef6"/>
+  <path d="M233 17v26q0 9 10 9h26Z" fill="#ffcb76"/>
+  <path d="M140 56h41" stroke-width="7"/>
+  <path d="M140 82h98m-98 19h74m-74 19h96m-96 19h46" fill="none"/>
+  <path d="M144 170q24-37 13-8t18-4q10 18 28 5" stroke="#bd531e" stroke-width="4" fill="none"/>
+</g>
+<g transform="translate(306 24) rotate(37)">
+  <path d="M0 18q0-12 14-12t14 12v112H0Z" fill="#257f8d"/>
+  <path d="M0 59V10Q0 0 12 0h4q12 0 12 10v49Z" fill="#3bb9a2"/>
+  <path d="M19 12h16v40" fill="none"/>
+  <path d="M0 124h28l3 19-17 32-17-32Z" fill="#ffb337"/>
+  <path d="M14 146v28"/>
+  <circle cx="14" cy="143" r="3" fill="#182645"/>
+</g>
+<path d="M56 147q22-31 22 9 29-20 31-2t-21 22q22 20-3 27-13 4-15-16-22 23-30 4-4-15 20-17-14-12-4-27Z" fill="#ff9473"/>
+<circle cx="74" cy="173" r="8" fill="#ffe684"/>
+
+</g></svg>

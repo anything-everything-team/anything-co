@@ -83,6 +83,7 @@ export async function mountEditor(root, app, settings) {
     const sort = field("select", "Sort files")
     sort.append(new Option("Last edited", "updated"), new Option("Title A–Z", "title"))
     const templates = element("details", null, "ao-editor-template-list")
+    templates.open = true
     templates.append(element("summary", "Use a template"))
     let entries = []
     const filters = element("div", null, "ao-editor-library-filters")
@@ -109,7 +110,9 @@ export async function mountEditor(root, app, settings) {
         const preset = button("", () => create(preset, template.title, structuredClone(template.data)), "ao-editor-file")
         const copy = element("span", null, "ao-editor-file-text")
         copy.append(element("strong", template.title), element("small", template.description))
-        preset.append(copy)
+        const preview = element("span", null, "ao-preset-preview")
+        preview.setAttribute("aria-hidden", "true")
+        preset.append(preview, copy)
         options.append(preset)
       }
       head.append(blank)

@@ -46,8 +46,8 @@ function describe({title, description, url}) {
   const match = /^https:\/\/([a-z0-9-]+)\.anything-co\.workers\.dev(\/[a-z0-9-]+)?\/?$/.exec(url)
   const id = match ? match[1] + (match[2] ?? "") : null
   const [logo, category, keywords="", links=[]] = Object.hasOwn(tools, id) ? tools[id] : [null, "Other"]
-  const icon = logo === "ai" ? "/logos/ai.svg" : logo ? "/logos/" + logo + ".png" : "/logo.png"
-  return {id, title:escape(title), description:escape(description), url:escape(url), icon, category, keywords, links}
+  const icon = logo === "ai" ? "/logos/ai.svg" : logo === "office" ? "/logos/office.svg" : logo ? "/logos/" + logo + ".png" : "/anything.svg"
+  return {id, art:logo ? id.replace("/", "-") : "custom", title:escape(title), description:escape(description), url:escape(url), icon, category, keywords, links}
 }
 
 const arrow = '<svg width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>'
@@ -61,11 +61,11 @@ function shortcuts(product) {
 }
 
 function card(product) {
-  const {title, description, icon, url, category, keywords} = product
-  return `<section class="product" data-category="${escape(category)}" data-keywords="${keywords}">
+  const {title, description, art, url, category, keywords} = product
+  return `<section class="product" data-category="${escape(category)}" data-keywords="${keywords}" data-art="${art}">
     <div class="product-copy">
       <div class="card-top">
-        <img class="product-logo" src="${icon}" width="46" height="46" alt="">
+        <svg class="card-illustration" width="218" height="144" viewBox="0 0 218 144" aria-hidden="true"><use href="/tools.svg#${art}"/></svg>
         <button type="button" hidden class="favorite" title="Save to favorites on this device" aria-label="Favorite ${title}" aria-pressed="false">${star}</button>
       </div>
       <h2><a href="${url}" aria-label="Open ${title}">${title} ${arrow}</a></h2>
@@ -75,28 +75,29 @@ function card(product) {
   </section>`
 }
 
-function feature(ai) {
-  if (!ai) return ""
-  return `<aside class="ai-feature" aria-label="Featured tool">
-    <img class="feature-art" src="/bloom.svg" width="212" height="238" alt="">
-    <div class="feature-copy">
-      <span class="eyebrow">Featured tool</span>
-      <h2><a href="${ai.url}">${ai.title} ${arrow}</a></h2>
-      <p>Start a chat or choose a task to work through together.</p>
-    </div>
-    ${shortcuts(ai)}
-  </aside>`
+const filters = {
+  "All tools":"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+  "AI & writing":"M10 4Q9 13 2 14Q9 15 10 22Q11 15 18 14Q11 13 10 4ZM19 2v7m-3.5-3.5h7",
+  Team:"M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17 3q6 4 0 8M18 14q5 1 4 7",
+  Games:"M7 6h10q3 0 4 4l1 6q0 6-6-1H8q-6 7-6 1l1-6q1-4 4-4ZM6 10.5h4m-2-2v4M15 11v.1m3-2v.1",
+  Everyday:"M3 11 12 3l9 8m-16-1v11h5v-7h4v7h5V10",
+  Create:"M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM14 6l4 4",
+  Business:"M2 7h20v14H2zM8 7V3h8v4M2 12h20m-10 0v3"
+}
+function filterGlyph(label) {
+  if(label === "Favorites") return star
+  if(!filters[label]) return ""
+  return `<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${filters[label]}"/></svg>`
 }
 
 export function renderDirectory(content) {
   const products = content.products.map(describe)
-  const ai = products.find(product => product.id === "ai")
   const heading = escape(content.heading)
   const split = heading.lastIndexOf(" ")
   const headline = split < 0 ? heading : `${heading.slice(0,split)}<span>${heading.slice(split)}</span>`
   const categories = ["All tools", ...new Set(products.map(product => product.category)), "Favorites"]
   return `
-    <div class="directory-intro${ai ? " has-feature" : ""}">
+    <div class="directory-intro">
       <section class="hero">
         <h1>${headline}</h1>
         <p>${escape(content.intro)}</p>
@@ -106,11 +107,11 @@ export function renderDirectory(content) {
           <kbd aria-hidden="true">/</kbd>
         </label>
       </section>
-      ${feature(ai)}
+      <img src="/toolbox.svg" width="570" height="330" class="toolbox" fetchpriority="high" alt="">
     </div>
     <div id="directory">
       <div class="directory-filters" hidden role="group" aria-label="Filter tools">
-        ${categories.map((label,i) => `<button aria-pressed="${i===0}" type="button" data-filter="${escape(label)}">${label==="Favorites" ? star : ""}${escape(label)}</button>`).join("")}
+        ${categories.map((label,i) => `<button aria-pressed="${i===0}" type="button" data-filter="${escape(label)}">${filterGlyph(label)}${escape(label)}</button>`).join("")}
       </div>
       <div class="directory-status">
         <p id="product-count" role="status">${products.length} tools</p>

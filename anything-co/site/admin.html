@@ -7,12 +7,14 @@
   <title>Site editor · Anything Co</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/admin.js"></script>
-<link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/brand.css"><script src="/theme.js"></script>
+<link rel="icon" href="/anything.svg" type="image/svg+xml"><link rel="stylesheet" href="/brand.css"><link rel="stylesheet" href="/directory.css"><script src="/theme.js"></script>
 </head>
 <body>
-  <header class="top wrap"><a class="brand ac-brand" href="/"><img src="/logo.png" width="38" height="38" alt="">Anything Co</a><a href="/">View homepage ↗</a></header>
+  <header class="top wrap"><a class="brand ac-brand" href="/"><img src="/anything.svg" width="38" height="38" alt="">Anything Co</a><a href="/">Home →</a></header>
   <main class="wrap admin">
+    <svg class="page-art" viewBox="0 0 218 144" width="218" height="144" aria-hidden="true"><use href="/tools.svg#textdesk"/></svg>
     <h1>Site editor</h1>
+    <p class="upcoming">Manage homepage copy, tools and upcoming releases.</p>
     <section id="gate" class="edit-panel">
       <h2>Owner sign-in</h2>
       <label id="setup" hidden>One-time setup code<input id="code" type="password" autocomplete="off" maxlength="256"></label>
@@ -20,17 +22,20 @@
       <button id="retry" class="secondary" type="button" hidden>Retry Google sign-in</button>
     </section>
     <form id="editor" hidden>
-      <section class="edit-panel">
+      <nav class="editor-jumps" aria-label="Editor sections">
+        <a href="#edit-home">Homepage</a><a href="#edit-products">Products</a><a href="#edit-roadmap">Roadmap</a>
+      </nav>
+      <section class="edit-panel" id="edit-home">
         <h2>Homepage</h2>
         <label>Heading<input name="heading" maxlength="64" required></label>
         <label>Introduction<textarea name="intro" maxlength="240" rows="2"></textarea></label>
         <label>Closing note<input name="comingSoon" maxlength="240"></label>
       </section>
-      <section class="edit-panel">
+      <section class="edit-panel" id="edit-products">
         <div class="edit-heading"><h2>Products</h2><button class="secondary" id="add-product" type="button">Add product</button></div>
         <div id="products-editor"></div>
       </section>
-      <section class="edit-panel">
+      <section class="edit-panel" id="edit-roadmap">
         <div class="edit-heading"><h2>Roadmap</h2><button class="secondary" id="add-entry" type="button">Add roadmap entry</button></div>
         <label>Roadmap name<input name="roadmapTitle" maxlength="76" required></label>
         <div id="roadmap-editor"></div>

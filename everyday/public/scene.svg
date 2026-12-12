@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" fill="none">
+  <defs>
+    <linearGradient id="blue" x1="0.25" x2=".85" y2="1"><stop stop-color="#719dff"/><stop offset="1" stop-color="#2548eb"/></linearGradient>
+    <linearGradient id="red" x1="0.25" x2=".85" y2="1"><stop stop-color="#ff9a79"/><stop offset="1" stop-color="#ff504f"/></linearGradient>
+    <linearGradient id="yellow" x1="0.25" x2=".85" y2="1"><stop stop-color="#ffe575"/><stop offset="1" stop-color="#ffa820"/></linearGradient>
+    <linearGradient id="green" x1="0.25" x2=".85" y2="1"><stop stop-color="#4debbc"/><stop offset="1" stop-color="#0ca595"/></linearGradient>
+    <linearGradient id="ink" x1="0.25" x2=".85" y2="1"><stop stop-color="#344a84"/><stop offset="1" stop-color="#162550"/></linearGradient>
+    <linearGradient id="violet" x1="0.25" x2=".85" y2="1"><stop stop-color="#bd9bff"/><stop offset="1" stop-color="#7551e8"/></linearGradient>
+    <linearGradient id="paper" x1="0.25" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3ebff"/></linearGradient>
+    <linearGradient id="lilac" x1="0.25" x2=".85" y2="1"><stop stop-color="#ebe1ff"/><stop offset="1" stop-color="#bea6ff"/></linearGradient>
+    <path id="glint" d="M0-17Q2-2 16 0Q2 2 0 17Q-2 2-16 0Q-2-2 0-17" fill="currentColor"/>
+    <path id="burst" d="M-14 7h28M0-7v28M-10-3l20 20M-10 17 10-3" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <filter id="shadow" x="-40%" y="-40%" width="190%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="7" stdDeviation="4" flood-color="#20386f" flood-opacity=".15"/>
+      <feDropShadow dx="1" dy="2" stdDeviation="0.7" flood-color="#1d345a" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+
+    <path d="M350 126q87-70 52-59-23 19-7 51 17 54-51 96M30 160q33-27 40-60" stroke="white" stroke-width="3" stroke-dasharray="6 8"/>
+    <use href="#glint" x="70" y="83" color="#fff"/><use href="#burst" transform="translate(358 39) rotate(15)" color="#7d5ae7"/>
+    <g transform="rotate(-7 207 150)" filter="url(#shadow)">
+      <path d="M100 201 88 77q-1-16 15-16h54q12 0 17 10l7 12h122q14 0 15 14l7 104Q326 216 311 216H116Q101 216 100 201" fill="url(#ink)"/>
+      <g transform="rotate(-10 164 106)">
+        <rect x="137" y="43" width="112" height="116" rx="8" fill="url(#paper)"/>
+        <path d="M153 63h35M153 79h62M153 95h54" stroke="#97adf0" stroke-width="7"/>
+      </g>
+      <g transform="rotate(20 265 103)">
+        <rect x="211" y="34" width="111" height="122" rx="7" fill="#fff"/>
+        <rect x="219" y="42" width="95" height="90" rx="4" fill="url(#yellow)"/>
+        <circle cx="269" cy="69" r="14" fill="#fff"/>
+        <path d="M219 71 263 98 314 64V129H219Z" fill="url(#red)"/>
+      </g>
+      <path d="M101 198 114 120Q116 104 133 104H333Q348 104 345 120L327 202Q324 216 307 216H116Q99 216 101 198Z" fill="url(#blue)"/>
+      <path d="M128 105H337" stroke="#c6cbff" stroke-width="3"/>
+      <rect x="141" y="130" width="53" height="12" rx="5" fill="#cedeff"/>
+    </g>
+    <g transform="translate(101 175) rotate(-10)" filter="url(#shadow)">
+      <circle r="44" fill="url(#yellow)"/><circle r="34" fill="white"/>
+      <path d="M0-22V0L16 11" stroke="#1f2d58" stroke-width="6"/><circle r="4" fill="#224781"/>
+    </g>
+    <g transform="translate(330 183) rotate(9)" filter="url(#shadow)">
+      <rect x="-33" y="-33" width="66" height="66" rx="17" fill="url(#green)"/>
+      <path d="M-16-1-5 10 16-12" stroke="white" stroke-width="7"/>
+    </g>
+    <use href="#glint" x="241" y="172" color="white"/>
+
+  </g>
+</svg>

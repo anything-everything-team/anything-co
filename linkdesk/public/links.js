@@ -62,7 +62,7 @@ export function showLinks(root) {
         <p id="result-expiry"></p>
         <div class="inline-actions">
           <button id="share-short" class="result-action" type="button">Share link</button>
-          <a id="save-dashboard" class="result-action" target="_blank" rel="noopener noreferrer">Save to dashboard ↗</a>
+          <a id="save-dashboard" class="result-action" target="_blank" rel="noopener noreferrer" aria-label="Save to dashboard ↗">Save to dashboard <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
           <a id="peek-link" class="result-action">Preview destination</a>
           <a id="saved-links-link" class="result-action" href="/account/links" hidden>My links</a>
         </div>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 60" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#15183e"/><stop offset="1" stop-color="#b168a7"/></linearGradient>
+    <pattern id="windows" width="6" height="6" patternUnits="userSpaceOnUse"><path fill="#ffc98e" d="M0 0h2v2H0Z"/></pattern>
+    <g id="car">
+      <path fill="#7a89df" d="M0 0h28v13H0Z"/>
+      <path fill="#c4d1ff" d="M0 0h28v2H0Z"/>
+      <path fill="#272f5b" d="M2 3h8v5H2ZM13 3h3v8h-3ZM19 3h7v5h-7Z"/>
+      <path fill="#ffe39d" d="M3 4h6v3H3ZM20 4h5v3h-5Z"/>
+      <path fill="#66e9d3" d="M0 9h12v2H0ZM17 9h11v2H17Z"/>
+      <path fill="#181c3c" d="M3 13h4v2H3ZM21 13h4v2h-4Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h108v60H0z"/>
+  <path fill="#ffe2a5" d="M75 5h8v2h2v2h2v8h-2v2h-2v2h-8v-2h-2v-2h-2V9h2V7h2Z"/>
+  <path fill="#feecdd" d="M13 5h1v1h-1ZM33 10h1v1h-1ZM46 4h1v1h-1ZM50 16h1v1h-1ZM63 9h1v1h-1ZM95 4h1v1h-1ZM105 11h1v1h-1Z"/>
+  <path fill="#343261" d="M0 17h12v6h3V10h12v4h4v12h7V15h5v13h8v-7h10v9h7v-5h6v-7h8v10h8V13h4V8h5v8h9v34H0Z"/>
+  <path fill="url(#windows)" d="M2 17h10v12H2ZM17 12h10v18H17ZM38 17h5v13h-5ZM52 22h8v8h-8ZM90 16h9v14h-9Z"/>
+  <path fill="#171c42" d="M0 30h108v30H0Z"/>
+  <use href="#car" x="-7" y="31"/><use href="#car" x="22" y="31"/><use href="#car" x="51" y="31"/>
+  <path fill="#7a89df" d="M80 31h11v2h2v2h2v2h2v2h2v5H80Z"/>
+  <path fill="#c4d1ff" d="M80 31h11v2H80Z"/>
+  <path fill="#58daca" d="M80 40h19v2H80Z"/>
+  <path fill="#272f5b" d="M84 34h8v2h2v2H84Z"/>
+  <path fill="#fffbc7" d="M96 40h4v2h-4Z"/>
+  <path fill="#829dc5" d="M0 46h108v2H0Z"/>
+  <path fill="#343261" d="M0 50h108v2H0ZM19 52h8v8h-8ZM83 52h8v8h-8Z"/>
+</svg>

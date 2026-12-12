@@ -35,4 +35,5 @@ __pycache__/
 !/checks/catalog-migration.py
 !/checks/office-meeting-notes.mjs
 !/checks/office-upgrade-browser.py
+!/checks/office-design.py
 !/checks/office-meeting-browser.py

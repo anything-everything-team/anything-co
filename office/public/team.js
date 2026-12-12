@@ -215,9 +215,12 @@ export async function mountProjects(root, app) {
       const projectActions = make("div", { class: "tm-actions" }, action("View tasks", () => app.navigate ? app.navigate("tasks", project.id) : showTasks(project), "tm-primary"),
         action(app.canEdit ? "Edit" : "Details", () => edit(project)))
       const state = projectStatuses.includes(data.status) ? data.status : "Planning"
+      const ratio = make("span", { class: "tm-project-ratio", "aria-hidden": "true" },
+        make("span", { text: linked.length ? Math.round(100 * done / linked.length) + "%" : "–" }))
+      ratio.style.setProperty("--completion", Math.round(100 * done / (linked.length || 1)) + "%")
       const card = make("article", { class: `tm-card tm-project-card tm-accent-${projectColor(project)}` },
         make("div", { class: "tm-card-top" }, make("span", { class: "tm-project-mark", "aria-hidden": "true" }),
-          pill(state, `tm-status-${state.toLowerCase().replaceAll(" ", "-")}`)),
+          pill(state, `tm-status-${state.toLowerCase().replaceAll(" ", "-")}`), ratio),
         make("h2", { text: project.title }),
         data.description ? make("p", { class: "tm-project-desc", text: data.description }) : null,
         make("div", { class: "tm-progress" }, make("div", { class: "tm-progress-label" },
@@ -267,6 +270,12 @@ export async function mountTasks(root, app) {
   exportButton.disabled = true
   const scopes = ["All tasks", "My tasks", "Overdue"].map(label => action(label, () => { scope = label; render() }))
   const filters = [project, assignee, priority, status]
+  const filterToggle = action("Filters and sort", () => {
+    const expanded = filterToggle.getAttribute("aria-expanded") === "true"
+    filterToggle.setAttribute("aria-expanded", String(!expanded))
+  }, "", "tm-filter-toggle")
+  filterToggle.setAttribute("aria-expanded", "false")
+  filterToggle.setAttribute("aria-controls", "tm-task-filters")
   const clearButton = action("Clear filters", () => {
     scope = "All tasks"
     search.value = ""
@@ -555,6 +564,8 @@ export async function mountTasks(root, app) {
     listTab.setAttribute("aria-pressed", String(view === "list"))
     for (const button of scopes) button.setAttribute("aria-pressed", String(button.textContent === scope))
     const filtering = scope !== "All tasks" || clean(search) || filters.some(selector => selector.value)
+    const filterCount = filters.filter(selector => selector.value).length
+    filterToggle.textContent = filterCount ? `Filters and sort (${filterCount})` : "Filters and sort"
     clearButton.hidden = !filtering
     const filtered = selectedTasks()
     summary.textContent = `${filtered.length} task${filtered.length === 1 ? "" : "s"} · ${filtered.filter(overdue).length} overdue`
@@ -628,7 +639,7 @@ export async function mountTasks(root, app) {
   ]), make("div", { class: "tm-task-controls" },
     make("div", { class: "tm-toolbar tm-task-views" }, make("div", { class: "tm-segment", role: "group", "aria-label": "Task scope" }, ...scopes),
       search, make("div", { class: "tm-segment", role: "group", "aria-label": "Task view" }, boardTab, listTab)),
-    make("div", { class: "tm-toolbar tm-task-filters" }, ...filters, order, clearButton)), summary, results)
+    filterToggle, make("div", { id: "tm-task-filters", class: "tm-toolbar tm-task-filters" }, ...filters, order, clearButton)), summary, results)
   results.append(empty("Loading tasks", "Fetching task records and assignments."))
   await reload()
 }
