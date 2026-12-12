@@ -1,0 +1,6 @@
+CREATE TABLE shops (
+  slug TEXT PRIMARY KEY,
+  edit_hash TEXT NOT NULL,
+  data TEXT NOT NULL,
+  revision INTEGER NOT NULL DEFAULT 1
+);

@@ -1,0 +1,70 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "linkdesk",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PUBLIC_ORIGIN": "https://linkdesk.anything-co.workers.dev",
+    "GOOGLE_CLIENT_ID": "962978506148-dqnauje44pnu2h5f365bfo50u8um6g61.apps.googleusercontent.com"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/note",
+      "/n/*",
+      "/live",
+      "/live/*",
+      "/account/links",
+      "/peek/*",
+      "/manage/*",
+      "/privacy",
+      "/api/*"
+    ],
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "linkdesk-data",
+      "migrations_dir": "migrations",
+      "database_id": "91f4209b-f3dd-44da-b181-1ba6e331ace0"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LIVE_ROOMS",
+        "class_name": "LiveRoom"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "LiveRoom"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CREATE_LIMIT",
+      "namespace_id": "42001",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "15 * * * *"
+    ]
+  }
+}

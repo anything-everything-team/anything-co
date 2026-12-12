@@ -1,0 +1,43 @@
+{
+  "name": "datadesk",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "clubkit-data",
+      "migrations_dir": "migrations",
+      "database_id": "585cb185-8131-40c0-ba08-dc344b2390fb",
+      "migrations_table": "data_desk_migrations"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "WRITES",
+      "namespace_id": "43010",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "FEED_READS",
+      "namespace_id": "43011",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "19 * * * *"
+    ]
+  }
+}

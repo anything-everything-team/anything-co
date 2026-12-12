@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="ac-linkdesk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="Shorten a link, send a one-time note, or share a message live.">
+  <title>LinkDesk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+<link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/brand.css"><script src="/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="wordmark ac-brand" href="/" aria-label="LinkDesk home">
+        <img src="/logo.png" width="38" height="38" alt="">
+        <span>LinkDesk</span>
+      </a>
+      <nav class="navigation" aria-label="Tools">
+        <a href="/" data-section="links">Short links</a>
+        <a href="/note" data-section="notes">Private notes</a>
+        <a href="/live" data-section="live">Live share</a>
+        <a href="/account/links" data-section="account">My links</a>
+      </nav>
+      <div class="account" id="account" hidden>
+        <span>Google account</span>
+        <button id="sign-out" class="text-button" type="button">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="frame" id="app">
+    <noscript><p>Enable JavaScript to use LinkDesk.</p></noscript>
+  </main>
+  <footer class="frame footer">
+    <a href="/privacy">Privacy</a>
+  </footer>
+</body>
+</html>

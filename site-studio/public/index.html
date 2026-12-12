@@ -1,0 +1,27 @@
+<!doctype html><html lang="en" class="ac-tool"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"><title>Site Studio · Anything Co</title><link rel="icon" href="/logo.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/brand.css"><script src="/theme.js"></script><script src="/app.js" defer></script></head>
+<body><header><a class="ac-brand" href="/"><img src="/logo.png" width="38" height="38" alt="">Site Studio</a><a href="https://main.anything-co.workers.dev/">Anything Co ↗</a></header>
+<main><h1 id="heading">Make a website.</h1><p class="intro">Create a site with up to eight pages, choose a theme, and publish it at your own Site Studio address.</p>
+<form id="site-form"><div class="layout"><section><h2>Website details</h2>
+<label for="starter">Start with a template</label><select id="starter"><option value="">Choose a template</option><option value="club">Club or organization</option><option value="portfolio">Personal portfolio</option><option value="event">Event site</option><option value="business">Local business</option></select><label for="name">Site name</label><input id="name" maxlength="80" required placeholder="Maple Street Club">
+<label for="slug">Site address</label><div class="slug"><span aria-hidden="true">/s/</span><input id="slug" minlength="3" maxlength="40" pattern="[a-z0-9][a-z0-9\-]{1,38}[a-z0-9]" required aria-describedby="slug-help"></div>
+<p id="slug-help">Use lowercase letters, numbers, and hyphens. Choose this before publishing.</p>
+<label for="description">Site description (optional)</label><textarea id="description" maxlength="300" rows="3"></textarea>
+<label for="logo">Logo image URL (optional)</label><input id="logo" type="url" maxlength="500" placeholder="https://">
+<label for="theme">Site theme</label><select id="theme"><option value="studio">Studio</option><option value="market">Garden</option><option value="night">Night</option></select>
+</section><section><h2>Pages</h2><p>The first page is your homepage. Use Move up or Move down to change the order.</p><div id="pages"></div><button id="add" type="button">Add page</button></section></div>
+<div class="actions"><button id="publish">Publish site</button><button type="button" id="delete" hidden>Delete site</button></div></form>
+<p id="status" role="status"></p>
+<section id="links" hidden><h2>Your site is live</h2><div class="actions"><a id="visit" target="_blank" rel="noopener">Open website ↗</a><button id="copy-site">Copy public link</button><a id="dashboard" target="_blank" rel="noopener noreferrer">Save to dashboard ↗</a><button id="copy-edits">Copy private editing link</button></div><p>Bookmark your editing link. Anyone with it can change or delete this site.</p></section>
+</main>
+<template id="page-template"><fieldset><legend></legend>
+<label>Page title<input data-field="title" maxlength="80" required></label>
+<label>Page address<input data-field="slug" maxlength="40" pattern="[a-z0-9]([a-z0-9\-]{0,38}[a-z0-9])?" required></label>
+<label>Page text<textarea data-field="body" maxlength="6000" rows="6" required></textarea></label>
+<label>Image URL (optional)<input data-field="image" type="url" maxlength="500" placeholder="https://"></label>
+<label>Button label (optional)<input data-field="label" maxlength="48"></label>
+<label>Button link (optional)<input data-field="link" type="url" maxlength="500" placeholder="https://"></label>
+<details><summary>Gallery, schedule, and block order</summary><label>Gallery images (one URL | description per line)<textarea data-field="gallery" rows="3" maxlength="6500"></textarea></label>
+<label>Schedule (one time | event per line)<textarea data-field="schedule" rows="3" maxlength="3500"></textarea></label>
+<input type="hidden" data-field="blockOrder"><ol class="block-order"></ol>
+</details><div class="actions"><button type="button" data-action="up">Move up</button><button type="button" data-action="down">Move down</button><button type="button" data-action="remove">Remove</button></div></fieldset></template>
+</body></html>

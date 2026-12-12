@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="ac-tool">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clean transcripts, mask sensitive details, build prompts, and format text in your browser with Text Desk from Anything Co.">
+  <title>Text Desk · Anything Co</title>
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="ac-brand" href="#format"><img src="/logo.png" width="38" height="38" alt="">Text Desk</a>
+    <a class="company" href="https://main.anything-co.workers.dev/">Anything Co <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </header>
+  <main>
+    <nav aria-label="Text tools">
+      <a href="#format" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V4h18v3M12 4v16m-4 0h8"/></svg>Format
+      </a>
+      <a href="#transcript">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-13v8m4-6v4"/></svg>Transcript
+      </a>
+      <a href="#redact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><path d="m8 12 3 3 5-6"/></svg>Mask details
+      </a>
+      <a href="#prompt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8l-7 3v-3a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Z"/><path d="m7 8 3 3-3 3m6-1h4"/></svg>Prompt builder
+      </a>
+    </nav>
+    <div class="heading">
+      <div>
+        <h1 id="title">Clean up text.</h1>
+        <p class="intro" id="description">Change case, fix spacing, and organize lines. Undo any formatting step.</p>
+      </div>
+      <span class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="11" x="4" y="10" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>Text stays in your browser</span>
+    </div>
+    <form id="settings" autocomplete="off" hidden>
+      <fieldset id="tool-transcript" hidden>
+        <legend>Remove from transcript</legend>
+        <label><input type="checkbox" id="times" checked>Timecodes</label>
+        <label><input type="checkbox" id="speakers">Speaker labels</label>
+        <label><input type="checkbox" id="fillers">Fillers like “um” and “uh”</label>
+      </fieldset>
+      <fieldset id="tool-redact" hidden>
+        <legend>Details to mask</legend>
+        <label><input type="checkbox" id="emails" checked>Email addresses</label>
+        <label><input type="checkbox" id="phones" checked>Phone numbers</label>
+        <label><input type="checkbox" id="links" checked>Web links</label>
+        <label class="extra">Also mask<input id="terms" maxlength="500" placeholder="Names or terms, separated by commas" spellcheck="false"></label>
+      </fieldset>
+      <fieldset id="tool-prompt" hidden>
+        <legend>Prompt settings</legend>
+        <label>Goal<select id="goal">
+          <option value="summary">Summarize</option>
+          <option value="actions">Find action items</option>
+          <option value="rewrite">Improve writing</option>
+          <option value="reply">Draft a reply</option>
+          <option value="study">Make study notes</option>
+          <option value="custom">Custom task</option>
+        </select></label>
+        <label>Output<select id="structure">
+          <option>Bullet points</option><option>Checklist</option><option>Short paragraphs</option>
+          <option>Markdown table</option><option>JSON</option>
+        </select></label>
+        <label>Audience<input id="audience" maxlength="120" placeholder="e.g. my team"></label>
+        <label class="extra">Instructions<input id="instructions" maxlength="1000" placeholder="e.g. Keep it under 100 words"></label>
+      </fieldset>
+    </form>
+    <div class="layout" data-mode="format">
+      <section class="sheet" aria-labelledby="source-title">
+        <div class="toolbar">
+          <label id="source-title" for="text">Your text</label>
+          <div>
+            <button id="example" class="plain">Try example</button>
+            <input id="file" type="file" accept=".txt,.md,.vtt,.srt,text/plain,text/markdown,text/vtt" hidden>
+            <button id="open" class="plain" title="Open a TXT, MD, VTT, or SRT file up to 512 KB">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V6a2 2 0 0 1 2-2h5l3 3h7a2 2 0 0 1 2 2v2M2 18l3-7h17l-3 8H3Z"/></svg>Open file
+            </button>
+          </div>
+        </div>
+        <textarea id="text" rows="10" spellcheck="false" autocomplete="off" placeholder="Paste or type your text here."></textarea>
+        <p id="counts"></p>
+        <div class="actions">
+          <button id="undo" title="Undo format" aria-label="Undo format" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h10a6 6 0 0 1 0 12h-3M9 5l-5 5 5 5"/></svg>
+          </button>
+          <button id="redo" title="Redo format" aria-label="Redo format" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10H10a6 6 0 0 0 0 12h3m2-17 5 5-5 5"/></svg>
+          </button>
+          <div id="export">
+            <button id="download" disabled>Download .txt</button>
+            <button id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="12" height="14" x="8" y="7" rx="2"/><path d="M14 4V3H4v13h1"/></svg><span>Copy text</span></button>
+          </div>
+        </div>
+      </section>
+      <section id="tool-format" aria-label="Formatting options">
+        <h2>Format</h2>
+        <div class="chips">
+          <button data-action="trim">Trim line edges</button>
+          <button data-action="spaces">Collapse spaces</button>
+          <button data-action="empty">Remove blank lines</button>
+          <button data-action="join">Join wrapped lines</button>
+          <button data-action="quotes">Use straight quotes</button>
+        </div>
+        <h2>Change case</h2>
+        <div class="chips">
+          <button data-action="upper">UPPERCASE</button>
+          <button data-action="lower">lowercase</button>
+          <button data-action="sentence">Sentence case</button>
+          <button data-action="title">Title Case</button>
+        </div>
+        <h2>Organize lines</h2>
+        <div class="chips">
+          <button data-action="sort">Sort A–Z</button>
+          <button data-action="unique">Remove duplicate lines</button>
+          <button data-action="number">Number lines</button>
+        </div>
+      </section>
+      <section class="sheet" id="preview" hidden>
+        <div class="toolbar">
+          <label for="result" id="output-title">Result</label>
+          <button id="apply" class="plain" title="Replace your text with the result so you can use another tool" disabled>
+            Use result <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v9H4m5 5-5-5 5-5"/></svg>
+          </button>
+        </div>
+        <textarea id="result" readonly rows="10" spellcheck="false" placeholder="Your result will appear here."></textarea>
+        <p id="summary" aria-live="polite"></p>
+        <div class="actions"></div>
+      </section>
+    </div>
+    <footer>
+      <p id="status" role="status"></p>
+      <button id="reset" class="plain">Clear text &amp; history</button>
+    </footer>
+  </main>
+</body>
+</html>

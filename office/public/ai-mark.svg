@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 52 52">
+  <mask id="dot">
+    <rect width="64" height="64" fill="white"/>
+    <circle cx="32" cy="32" r="5"/>
+  </mask>
+  <path mask="url(#dot)" stroke="black" stroke-width="7.3" stroke-linecap="round"
+    d="M32 11v42M11 32h42M17.15 17.15l29.7 29.7M46.85 17.15l-29.7 29.7"/>
+</svg>

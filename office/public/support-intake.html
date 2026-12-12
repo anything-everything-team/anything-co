@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#152f28">
+  <title>Submit a support request · Anything Co Office</title>
+  <link rel="icon" href="/mark.png">
+  <link rel="stylesheet" href="/office.css">
+  <link rel="stylesheet" href="/support.css">
+  <script src="/support-intake.js" type="module"></script>
+</head>
+<body>
+  <div class="public-support-wrap">
+    <header>
+      <a class="brand" href="/"><img src="/mark.png" alt="" width="38" height="38"><span>Anything Co <strong>Office</strong></span></a>
+    </header>
+    <main class="panel">
+      <h1>Submit a support request</h1>
+      <p id="support-intro" class="muted" hidden>Describe what happened and what you need help with. Include an email address if you’d like the support team to be able to reach you.</p>
+      <form id="support-intake" class="support-form" hidden>
+        <label>Your name<input name="name" required maxlength="90" autocomplete="name"></label>
+        <label><span>Contact email <span class="muted">(optional)</span></span><input name="email" type="email" maxlength="240" autocomplete="email"></label>
+        <label>Subject<input name="subject" required maxlength="160"></label>
+        <label>Request details<textarea name="description" required maxlength="4000" rows="6"></textarea></label>
+        <p id="support-error" class="support-error" role="alert" hidden></p>
+        <div><button type="submit" class="primary">Send request</button></div>
+      </form>
+      <p id="support-status" role="status"></p>
+      <noscript>This form needs JavaScript to send your request.</noscript>
+    </main>
+  </div>
+</body>
+</html>

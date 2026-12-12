@@ -1,0 +1,193 @@
+.office-leave {
+  --leave-ink: #182922;
+  --leave-muted: #52675c;
+  --leave-pine: #205945;
+  --leave-line: #dbe4dc;
+  --leave-white: #f7f7f3;
+  --leave-mint: #dff0e5;
+  color: var(--leave-ink);
+  container-type: inline-size;
+}
+.office-leave .view-heading {
+  margin-bottom: clamp(16px, 2.8vw, 28px);
+}
+.office-leave .leave-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 20px);
+}
+.office-leave .leave-column,
+.office-leave .leave-form {
+  display: grid;
+  min-width: 0;
+  gap: clamp(12px, 2vw, 20px);
+}
+.office-leave .leave-panel {
+  padding: clamp(15px, 2.35vw, 26px);
+  border-color: var(--leave-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.office-leave .leave-panel[data-kind="form"] {
+  border-block-start: 3px solid var(--leave-pine);
+}
+.office-leave .leave-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.office-leave .leave-panel-title h2 {
+  font-size: clamp(1.13rem, 2vw, 1.43rem);
+  line-height: 1.2;
+  letter-spacing: -.032em;
+}
+.office-leave .leave-panel-title h2:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--leave-pine);
+  outline-offset: 3px;
+}
+.office-leave .leave-count,
+.office-leave .leave-status {
+  display: inline-block;
+  border: 1px solid var(--leave-line);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.office-leave .leave-count {
+  border-color: #c0d9c9;
+  background: var(--leave-mint);
+  color: var(--leave-pine);
+}
+.office-leave .leave-subheading,
+.office-leave .leave-privacy,
+.office-leave .leave-date {
+  color: var(--leave-muted);
+  font-size: .9rem;
+}
+.office-leave .leave-subheading {
+  margin-top: 5px;
+}
+.office-leave .leave-form {
+  margin-top: 18px;
+  gap: 13px;
+}
+.office-leave .leave-form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: .9rem;
+}
+.office-leave .leave-form input,
+.office-leave .leave-form select,
+.office-leave .leave-form textarea {
+  width: 100%;
+  min-height: 42px;
+  border-color: #a7b8ad;
+  background: #fff;
+}
+.office-leave .leave-form > button {
+  justify-self: start;
+  min-height: 44px;
+}
+.office-leave .leave-date-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.office-leave .leave-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.office-leave .leave-request,
+.office-leave .leave-empty {
+  padding: 13px 0;
+  border-top: 1px solid var(--leave-line);
+}
+.office-leave .leave-request:last-child,
+.office-leave .leave-empty:last-child {
+  padding-bottom: 0;
+}
+.office-leave .leave-request-title,
+.office-leave .leave-availability {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.office-leave .leave-request-title + p {
+  margin-top: 4px;
+}
+.office-leave .leave-availability .leave-date {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--leave-white);
+}
+.office-leave .leave-note {
+  white-space: pre-wrap;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-inline-start: 2px solid #a9c9b6;
+  border-radius: 0 7px 7px 0;
+  background: var(--leave-white);
+  font-size: .9rem;
+}
+.office-leave .leave-actions {
+  margin-top: 9px;
+}
+.office-leave .leave-actions button {
+  min-height: 37px;
+  font-size: .85rem;
+}
+.office-leave .leave-status {
+  color: #40564a;
+  background: #e9ece7;
+}
+.office-leave .leave-status[data-status="pending"] {
+  color: #6a4a15;
+  background: #fff3d6;
+  border-color: #e7d6ac;
+}
+.office-leave .leave-status[data-status="approved"] {
+  color: var(--leave-pine);
+  background: var(--leave-mint);
+  border-color: #bfd9c9;
+}
+.office-leave .leave-status[data-status="declined"] {
+  color: #862e37;
+  background: #faecec;
+  border-color: #e9c7c9;
+}
+.office-leave .leave-notice {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid #bdd7c5;
+  border-radius: 9px;
+  background: var(--leave-mint);
+  color: var(--leave-pine);
+}
+.office-leave .leave-notice.is-error {
+  border-color: #e9c7c9;
+  background: #faecec;
+  color: #862e37;
+}
+@container (max-width: 680px) {
+  .office-leave .leave-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 420px) {
+  .office-leave .leave-date-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .office-leave .leave-actions button {
+    min-height: 44px;
+  }
+}

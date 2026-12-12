@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="ac-main">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Your dashboard · Anything Co</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/brand.css">
+  <link rel="stylesheet" href="/directory.css">
+  <script src="/theme.js"></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand ac-brand" href="/"><img src="/logo.png" width="38" height="38" alt="">Anything Co</a>
+    <a class="all-tools" href="/#directory">Find tools →</a>
+  </header>
+  <main class="wrap admin dashboard">
+    <h1>Your dashboard.</h1>
+    <p class="upcoming">Keep your sites, forms and workspaces together. Your saved links follow your Google account.</p>
+    <section id="gate" class="edit-panel">
+      <h2>Sign in with Google</h2>
+      <div id="google"></div>
+      <p id="google-help" hidden>If Google shows a blank window, retry sign-in. If the problem continues, ask the site owner to check the Google sign-in settings.</p>
+      <button id="retry" class="secondary" hidden>Retry sign-in</button>
+    </section>
+    <p id="message" role="status"></p>
+    <!-- CONTENT -->
+    <section id="library" class="edit-panel" hidden>
+      <div class="edit-heading"><h2>Saved links</h2><button type="button" id="out" class="secondary">Sign out</button></div>
+      <form>
+        <label>Name<input id="label" maxlength="90" placeholder="Project plan" required></label>
+        <label>Web address<input id="url" type="url" maxlength="1000" placeholder="https://" required></label>
+        <label>Collection (optional)<input id="collection" maxlength="60" list="collections" placeholder="Team"></label>
+        <datalist id="collections"></datalist>
+        <button class="button">Save link</button>
+      </form>
+      <label id="filter-label" hidden>Find saved links<input type="search" id="bookmark-filter" placeholder="Search by name, website or collection" autocomplete="off"></label>
+      <p id="bookmark-count" role="status"></p>
+      <div id="bookmarks"></div>
+      <hr>
+      <h2>Anything Inbox</h2>
+      <p>Save a workspace link, an RSVP organizer link, or a private shop or Club Kit editor link to see updates here. Pin a link to put it first.</p>
+      <button id="inbox-refresh" class="secondary" type="button">Refresh inbox</button>
+      <div id="inbox" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "quickforms",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quickforms-data",
+      "migrations_dir": "migrations",
+      "database_id": "97da1a9b-e838-4f5b-b315-f1a1474600c9"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "WRITES",
+      "namespace_id": "43002",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}

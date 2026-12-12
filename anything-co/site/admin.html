@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="ac-main">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Site editor · Anything Co</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/admin.js"></script>
+<link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/brand.css"><script src="/theme.js"></script>
+</head>
+<body>
+  <header class="top wrap"><a class="brand ac-brand" href="/"><img src="/logo.png" width="38" height="38" alt="">Anything Co</a><a href="/">View homepage ↗</a></header>
+  <main class="wrap admin">
+    <h1>Site editor</h1>
+    <section id="gate" class="edit-panel">
+      <h2>Owner sign-in</h2>
+      <label id="setup" hidden>One-time setup code<input id="code" type="password" autocomplete="off" maxlength="256"></label>
+      <div id="google"></div>
+      <button id="retry" class="secondary" type="button" hidden>Retry Google sign-in</button>
+    </section>
+    <form id="editor" hidden>
+      <section class="edit-panel">
+        <h2>Homepage</h2>
+        <label>Heading<input name="heading" maxlength="64" required></label>
+        <label>Introduction<textarea name="intro" maxlength="240" rows="2"></textarea></label>
+        <label>Closing note<input name="comingSoon" maxlength="240"></label>
+      </section>
+      <section class="edit-panel">
+        <div class="edit-heading"><h2>Products</h2><button class="secondary" id="add-product" type="button">Add product</button></div>
+        <div id="products-editor"></div>
+      </section>
+      <section class="edit-panel">
+        <div class="edit-heading"><h2>Roadmap</h2><button class="secondary" id="add-entry" type="button">Add roadmap entry</button></div>
+        <label>Roadmap name<input name="roadmapTitle" maxlength="76" required></label>
+        <div id="roadmap-editor"></div>
+        <label class="archive-choice"><input id="archive-roadmap" type="checkbox"> Archive the current roadmap when I publish this replacement</label>
+        <p><a href="/roadmaps">View roadmap archive ↗</a></p>
+      </section>
+      <div class="editor-actions"><button class="button" id="publish" type="submit">Publish changes</button><button class="secondary" id="sign-out" type="button">Sign out</button></div>
+    </form>
+    <p id="message" role="status" tabindex="-1">Checking sign-in…</p>
+  </main>
+</body>
+</html>

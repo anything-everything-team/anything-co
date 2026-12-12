@@ -1,0 +1,90 @@
+[
+  {
+    "phase": "Better together",
+    "projects": [
+      ["Workspace Access", "See who has access to a shared workspace, revoke old invites, and switch someone between viewer and editor."],
+      ["Change History", "See what changed in a calendar, list, or budget and restore an earlier version."],
+      ["Dashboard Collections", "Group links by project and pin the tools you use most."],
+      ["Anything Inbox", "See RSVP changes, shop inquiries, and workspace updates in one place."],
+      ["Portable Projects", "Export a project as an archive and import it into another browser or account."],
+      ["Offline Tools", "Make a small set of frequently used tools available offline and show when edits are waiting to sync."]
+    ]
+  },
+  {
+    "phase": "Everyday utilities",
+    "projects": [
+      ["PDF Table", "Reorder, rotate, split, and combine PDF pages in your browser."],
+      ["Image Batch", "Resize, crop, and convert a folder of images using one set of options."],
+      ["Wi-Fi Card", "Make a printable guest Wi-Fi card with a QR code generated on your device."],
+      ["Time Window", "Find meeting hours that overlap across several time zones."],
+      ["Receipt Box", "File receipts by purchase date, tag them, and export a spending summary."],
+      ["Packing Lists", "Reuse packing checklists for travel, school trips, and events."]
+    ]
+  },
+  {
+    "phase": "School and clubs",
+    "projects": [
+      ["Study Decks", "Build flashcards, practice the ones you miss, and share read-only copies."],
+      ["Group Picker", "Make balanced groups from a roster and handle students who should be kept together or apart."],
+      ["Practice Timer", "Build timed drills with rest intervals for music, sports, or presentations."],
+      ["Volunteer Shifts", "Publish available slots, cap sign-ups, and export a check-in list."],
+      ["Event Check-In", "Check guests in from a roster or a ticket code and see who has arrived."],
+      ["Club Handoff", "Hand the next organizer a page of recurring tasks, contacts, and links."]
+    ]
+  },
+  {
+    "phase": "Make and publish",
+    "projects": [
+      ["Poster Press", "Design signs, menus, and flyers and export them at common print sizes."],
+      ["Caption Desk", "Write and time subtitles for a video and export SRT or WebVTT."],
+      ["Audio Loops", "Arrange short recordings on a timeline and export a loop."],
+      ["Portfolio Book", "Turn photos, captions, and project notes into a shareable portfolio or printable booklet."],
+      ["Site Studio Blocks", "Add photo galleries, event schedules, and buttons to a site using rearrangeable sections."],
+      ["Release Notes", "Publish a changelog with version history, screenshots, and a public feed."]
+    ]
+  },
+  {
+    "phase": "Business operations",
+    "projects": [
+      ["Quote Desk", "Build itemized estimates, send customers a view-only quote, and track approvals."],
+      ["Appointment Board", "Publish available time slots and accept bookings with a limit per slot."],
+      ["Pickup Queue", "Give customers an order reference and let staff mark it ready for pickup."],
+      ["Stock Take", "Count inventory by location, flag differences, and export a restock list."],
+      ["Shift Swap", "Show upcoming shifts, collect swap requests, and record manager approvals."],
+      ["Repair Updates", "Give customers a private link to check job status and see when their vehicle is ready."]
+    ]
+  },
+  {
+    "phase": "Home and community",
+    "projects": [
+      ["Tool Library", "List shared tools, book a borrowing window, and track returns."],
+      ["Pantry Planner", "Plan meals from what is already in the pantry and build a grocery list."],
+      ["Free Shelf", "Post items for local giveaway and let someone reserve a pickup."],
+      ["Garden Journal", "Record planting dates and track what grows well in each bed."],
+      ["Neighborhood Map", "Make an opt-in map of community resources, markets, or walking stops."],
+      ["Home Inventory", "Keep a record of household items and export a copy with photos."]
+    ]
+  },
+  {
+    "phase": "Data and small automations",
+    "projects": [
+      ["CSV Bench", "Preview a spreadsheet, filter rows, rename columns, and export a cleaned copy."],
+      ["Form Logic", "Show follow-up questions based on answers and test the different paths before publishing."],
+      ["Chart Postcards", "Turn a small dataset into a chart with a caption and an accessible data table."],
+      ["Public Status Pages", "Post service updates and show incident history on a shareable page."],
+      ["Feed Reader", "Follow RSS feeds, group them by topic, and export your subscriptions."],
+      ["Webhook Inbox", "Receive test events from apps you control, inspect the data, and clear the example history."]
+    ]
+  },
+  {
+    "phase": "Games and experiments",
+    "projects": [
+      ["Arcade Seasons", "Give the existing games themed challenges with practice rounds and collectible completion badges."],
+      ["Paper Current", "Redirect rivers across a paper map to deliver water to gardens without flooding roads."],
+      ["Midnight Dispatch", "Route a late-night transit network and adapt when stations close."],
+      ["Cloud Post", "Deliver letters between floating islands by adjusting cargo weight and catching wind currents."],
+      ["Museum After Hours", "Match clues to exhibits in a short puzzle mystery that can be played solo or with a friend."],
+      ["Community Level Gallery", "Let people publish and rate levels, with creator previews and a way to report problems."]
+    ]
+  }
+]

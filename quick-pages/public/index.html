@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="ac-quickpages">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Quick Pages · Anything Co</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/logo.png" type="image/png"><link rel="stylesheet" href="/brand.css"><script src="/theme.js"></script><script src="/app.js" defer></script>
+<header><a class="ac-brand" href="/"><img src="/logo.png" width="38" height="38" alt="">Quick Pages</a><a href="https://main.anything-co.workers.dev/">Anything Co ↗</a></header>
+<main>
+  <h1 id="heading">Make a page.</h1>
+  <p class="intro">Write an announcement, a set of instructions, or a simple page you can share with anyone.</p>
+  <div class="grid">
+    <form>
+      <label for="title">Page title</label>
+      <input id="title" maxlength="100" required placeholder="Saturday volunteer meetup">
+      <label for="body">Page text</label>
+      <textarea id="body" rows="9" maxlength="10000" required placeholder="Add the details people need."></textarea>
+      <label for="theme">Theme</label>
+      <select id="theme"><option value="paper">Paper</option><option value="mint">Mint</option><option value="night">Night</option></select>
+      <div class="actions"><button id="publish">Publish page</button><button id="delete" type="button" hidden>Delete page</button></div>
+    </form>
+    <section id="preview" class="paper" aria-label="Preview">
+      <span class="tag">Live preview</span><h2 id="preview-title">Page title</h2><div class="body" id="preview-body">Your text will appear here.</div>
+    </section>
+  </div>
+  <p id="status" role="status"></p>
+  <section class="links" id="links" hidden>
+    <h2>Your page is live</h2>
+    <div><a id="public-link" target="_blank" rel="noopener">Open public page ↗</a><button id="copy-public">Copy public link</button></div>
+    <div><a id="edit-link">Editing link</a><button id="copy-edit">Copy editing link</button></div>
+    <p>Keep your editing link private. Anyone with it can change or delete this page.</p>
+  </section>
+</main>
+</html>

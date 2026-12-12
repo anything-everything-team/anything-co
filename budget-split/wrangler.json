@@ -1,0 +1,10 @@
+{
+  "name": "budgetsplit",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public"
+  }
+}

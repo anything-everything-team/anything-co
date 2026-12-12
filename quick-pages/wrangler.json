@@ -1,0 +1,29 @@
+{
+  "name": "quickpages",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "quickpages-data",
+      "migrations_dir": "migrations",
+      "database_id": "8b40ba63-3603-48b5-9acf-94e3c3c6a6b1"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "WRITES",
+      "namespace_id": "43001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}

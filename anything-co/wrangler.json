@@ -1,0 +1,48 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "main",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PUBLIC_ORIGIN": "https://main.anything-co.workers.dev",
+    "GOOGLE_CLIENT_ID": "962978506148-dqnauje44pnu2h5f365bfo50u8um6g61.apps.googleusercontent.com"
+  },
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/",
+      "/index.html",
+      "/admin",
+      "/admin.html",
+      "/admin/*",
+      "/api/*",
+      "/roadmaps",
+      "/roadmaps/",
+      "/dashboard",
+      "/dashboard/"
+    ],
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anything-co-site",
+      "migrations_dir": "migrations",
+      "database_id": "b1911470-347c-4fcb-b81c-d064547ff5c2"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CREATE_LIMIT",
+      "namespace_id": "42002",
+      "simple": {
+        "limit": 15,
+        "period": 60
+      }
+    }
+  ]
+}

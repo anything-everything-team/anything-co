@@ -1,0 +1,654 @@
+{
+  "heading": "Anything Co.",
+  "intro": "Web tools for the things you do every day.",
+  "products": [
+    {
+      "title": "Anything AI",
+      "url": "https://ai.anything-co.workers.dev/",
+      "description": "Chat, rewrite a draft, summarize notes, or turn an idea into a plan."
+    },
+    {
+      "title": "Anything Co Office",
+      "url": "https://office.anything-co.workers.dev/",
+      "description": "Manage team projects, create office files, collaborate, and track customer work in a shared workspace."
+    },
+    {
+      "title": "Anything Co Arcade",
+      "url": "https://arcade.anything-co.workers.dev/",
+      "description": "Play four original browser games, try the daily puzzle, or build a Tile Trail level."
+    },
+    {
+      "title": "LinkDesk",
+      "description": "Shorten links, send private notes, and share a message live.",
+      "url": "https://linkdesk.anything-co.workers.dev/"
+    },
+    {
+      "title": "Quick Pages",
+      "description": "Publish a simple page and share it with anyone.",
+      "url": "https://quickpages.anything-co.workers.dev/"
+    },
+    {
+      "title": "Text Desk",
+      "description": "Clean up and format text in your browser.",
+      "url": "https://textdesk.anything-co.workers.dev/"
+    },
+    {
+      "title": "Print Fit",
+      "description": "Print a large image as a poster across multiple sheets.",
+      "url": "https://printfit.anything-co.workers.dev/"
+    },
+    {
+      "title": "Fix Log",
+      "description": "Record repairs and track what still needs attention.",
+      "url": "https://fixlog.anything-co.workers.dev/"
+    },
+    {
+      "title": "Batch Rename",
+      "description": "Preview new filenames and save renamed copies.",
+      "url": "https://batchrename.anything-co.workers.dev/"
+    },
+    {
+      "title": "Club Calendar",
+      "description": "Plan club events and export an importable calendar.",
+      "url": "https://clubcalendar.anything-co.workers.dev/"
+    },
+    {
+      "title": "What Changed?",
+      "description": "Compare two versions of text line by line.",
+      "url": "https://whatchanged.anything-co.workers.dev/"
+    },
+    {
+      "title": "Borrow Log",
+      "description": "Track what you lent, borrowed, returned, or owe back.",
+      "url": "https://borrowlog.anything-co.workers.dev/"
+    },
+    {
+      "title": "Budget Split",
+      "description": "Split shared costs and calculate who pays whom.",
+      "url": "https://budgetsplit.anything-co.workers.dev/"
+    },
+    {
+      "title": "Quick Forms",
+      "description": "Publish a simple form and collect responses.",
+      "url": "https://quickforms.anything-co.workers.dev/"
+    },
+    {
+      "title": "Business Lineup",
+      "description": "Find tools for restaurants, convenience stores, and auto repair shops.",
+      "url": "https://business.anything-co.workers.dev/"
+    },
+    {
+      "title": "Restaurant Shift",
+      "description": "Track opening, service, and closing tasks.",
+      "url": "https://restaurantshift.anything-co.workers.dev/"
+    },
+    {
+      "title": "Store Counts",
+      "description": "Log shelf counts and flag products to restock.",
+      "url": "https://storecounts.anything-co.workers.dev/"
+    },
+    {
+      "title": "Repair Board",
+      "description": "Track work orders from intake to pickup.",
+      "url": "https://repairboard.anything-co.workers.dev/"
+    },
+    {
+      "title": "Custom Shops",
+      "url": "https://shops.anything-co.workers.dev/",
+      "description": "Publish a branded storefront with products, prices, and links to order."
+    },
+    {
+      "title": "Site Studio",
+      "url": "https://sitestudio.anything-co.workers.dev/",
+      "description": "Build and publish a multi-page website with your own address, navigation, and theme."
+    },
+    {
+      "title": "Shared Workspaces",
+      "url": "https://workspaces.anything-co.workers.dev/",
+      "description": "Invite people to edit or view a shared calendar, borrow log, or budget."
+    },
+    {
+      "title": "Event RSVPs",
+      "url": "https://workspaces.anything-co.workers.dev/rsvp",
+      "description": "Set event capacity, collect replies, and download a calendar reminder."
+    },
+    {
+      "title": "Community Ideas",
+      "url": "https://workspaces.anything-co.workers.dev/ideas",
+      "description": "Suggest the next Anything Co tool and vote on ideas."
+    },
+    {
+      "title": "Everyday Tools",
+      "url": "https://everyday.anything-co.workers.dev/",
+      "description": "Edit PDFs and images, find a meeting time, keep receipts, and make packing lists."
+    },
+    {
+      "title": "Club Kit",
+      "url": "https://clubkit.anything-co.workers.dev/",
+      "description": "Make study decks, groups, schedules, sign-up slots, and check-in rosters."
+    },
+    {
+      "title": "Creative Studio",
+      "url": "https://creative.anything-co.workers.dev/",
+      "description": "Make posters, captions, audio loops, portfolios, and public project pages."
+    },
+    {
+      "title": "Operations Desk",
+      "url": "https://operations.anything-co.workers.dev/",
+      "description": "Create quotes and track appointments, orders, stock, shift requests, and repairs."
+    },
+    {
+      "title": "Home & Community",
+      "url": "https://homekit.anything-co.workers.dev/",
+      "description": "Plan meals and organize your household, garden, tools, and local places."
+    },
+    {
+      "title": "Data Desk",
+      "url": "https://datadesk.anything-co.workers.dev/",
+      "description": "Work with tables, charts, feeds, test webhooks, and conditional forms."
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Better together",
+      "title": "Workspace Access",
+      "description": "See who has access to a shared workspace, revoke old invites, and switch someone between viewer and editor.",
+      "status": "Live",
+      "url": "https://workspaces.anything-co.workers.dev/"
+    },
+    {
+      "phase": "Better together",
+      "title": "Change History",
+      "description": "See what changed in a calendar, list, or budget and restore an earlier version.",
+      "status": "Live",
+      "url": "https://workspaces.anything-co.workers.dev/"
+    },
+    {
+      "phase": "Better together",
+      "title": "Dashboard Collections",
+      "description": "Group links by project and pin the tools you use most.",
+      "status": "Live",
+      "url": "https://main.anything-co.workers.dev/dashboard"
+    },
+    {
+      "phase": "Better together",
+      "title": "Anything Inbox",
+      "description": "See RSVP changes, shop inquiries, and workspace updates in one place.",
+      "status": "Live",
+      "url": "https://main.anything-co.workers.dev/dashboard#inbox"
+    },
+    {
+      "phase": "Better together",
+      "title": "Portable Projects",
+      "description": "Export a project as an archive and import it into another browser or account.",
+      "status": "Live",
+      "url": "https://workspaces.anything-co.workers.dev/"
+    },
+    {
+      "phase": "Better together",
+      "title": "Offline Tools",
+      "description": "Make a small set of frequently used tools available offline and show when edits are waiting to sync.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/"
+    },
+    {
+      "phase": "Everyday utilities",
+      "title": "PDF Table",
+      "description": "Reorder, rotate, split, and combine PDF pages in your browser.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/pdf/"
+    },
+    {
+      "phase": "Everyday utilities",
+      "title": "Image Batch",
+      "description": "Resize, crop, and convert a folder of images using one set of options.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/images/"
+    },
+    {
+      "phase": "Everyday utilities",
+      "title": "Wi-Fi Card",
+      "description": "Make a printable guest Wi-Fi card with a QR code generated on your device.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/wifi/"
+    },
+    {
+      "phase": "Everyday utilities",
+      "title": "Time Window",
+      "description": "Find meeting hours that overlap across several time zones.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/time/"
+    },
+    {
+      "phase": "Everyday utilities",
+      "title": "Receipt Box",
+      "description": "File receipts by purchase date, tag them, and export a spending summary.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/receipts/"
+    },
+    {
+      "phase": "Everyday utilities",
+      "title": "Packing Lists",
+      "description": "Reuse packing checklists for travel, school trips, and events.",
+      "status": "Live",
+      "url": "https://everyday.anything-co.workers.dev/packing/"
+    },
+    {
+      "phase": "School and clubs",
+      "title": "Study Decks",
+      "description": "Build flashcards, practice the ones you miss, and share read-only copies.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/study/"
+    },
+    {
+      "phase": "School and clubs",
+      "title": "Group Picker",
+      "description": "Make balanced groups from a roster and handle students who should be kept together or apart.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/groups/"
+    },
+    {
+      "phase": "School and clubs",
+      "title": "Practice Timer",
+      "description": "Build timed drills with rest intervals for music, sports, or presentations.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/timer/"
+    },
+    {
+      "phase": "School and clubs",
+      "title": "Volunteer Shifts",
+      "description": "Publish available slots, cap sign-ups, and export a check-in list.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/shifts/"
+    },
+    {
+      "phase": "School and clubs",
+      "title": "Event Check-In",
+      "description": "Check guests in from a roster or a ticket code and see who has arrived.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/checkin/"
+    },
+    {
+      "phase": "School and clubs",
+      "title": "Club Handoff",
+      "description": "Hand the next organizer a page of recurring tasks, contacts, and links.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/handoff/"
+    },
+    {
+      "phase": "Make and publish",
+      "title": "Poster Press",
+      "description": "Design signs, menus, and flyers and export them at common print sizes.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/poster/"
+    },
+    {
+      "phase": "Make and publish",
+      "title": "Caption Desk",
+      "description": "Write and time subtitles for a video and export SRT or WebVTT.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/captions/"
+    },
+    {
+      "phase": "Make and publish",
+      "title": "Audio Loops",
+      "description": "Arrange short recordings on a timeline and export a loop.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/audio/"
+    },
+    {
+      "phase": "Make and publish",
+      "title": "Portfolio Book",
+      "description": "Turn photos, captions, and project notes into a shareable portfolio or printable booklet.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/portfolio/"
+    },
+    {
+      "phase": "Make and publish",
+      "title": "Site Studio Blocks",
+      "description": "Add photo galleries, event schedules, and buttons to a site using rearrangeable sections.",
+      "status": "Live",
+      "url": "https://sitestudio.anything-co.workers.dev/"
+    },
+    {
+      "phase": "Make and publish",
+      "title": "Release Notes",
+      "description": "Publish a changelog with version history, screenshots, and a public feed.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/releases/"
+    },
+    {
+      "phase": "Business operations",
+      "title": "Quote Desk",
+      "description": "Build itemized estimates, send customers a view-only quote, and track approvals.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/quote/"
+    },
+    {
+      "phase": "Business operations",
+      "title": "Appointment Board",
+      "description": "Publish available time slots and accept bookings with a limit per slot.",
+      "status": "Live",
+      "url": "https://clubkit.anything-co.workers.dev/appointments/"
+    },
+    {
+      "phase": "Business operations",
+      "title": "Pickup Queue",
+      "description": "Give customers an order reference and let staff mark it ready for pickup.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/pickup/"
+    },
+    {
+      "phase": "Business operations",
+      "title": "Stock Take",
+      "description": "Count inventory by location, flag differences, and export a restock list.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/stock/"
+    },
+    {
+      "phase": "Business operations",
+      "title": "Shift Swap",
+      "description": "Show upcoming shifts, collect swap requests, and record manager approvals.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/shifts/"
+    },
+    {
+      "phase": "Business operations",
+      "title": "Repair Updates",
+      "description": "Give customers a private link to check job status and see when their vehicle is ready.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/repairs/"
+    },
+    {
+      "phase": "Home and community",
+      "title": "Tool Library",
+      "description": "List shared tools, book a borrowing window, and track returns.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/lending/"
+    },
+    {
+      "phase": "Home and community",
+      "title": "Pantry Planner",
+      "description": "Plan meals from what is already in the pantry and build a grocery list.",
+      "status": "Live",
+      "url": "https://homekit.anything-co.workers.dev/pantry/"
+    },
+    {
+      "phase": "Home and community",
+      "title": "Free Shelf",
+      "description": "Post items for local giveaway and let someone reserve a pickup.",
+      "status": "Live",
+      "url": "https://operations.anything-co.workers.dev/shelf/"
+    },
+    {
+      "phase": "Home and community",
+      "title": "Garden Journal",
+      "description": "Record planting dates and track what grows well in each bed.",
+      "status": "Live",
+      "url": "https://homekit.anything-co.workers.dev/garden/"
+    },
+    {
+      "phase": "Home and community",
+      "title": "Neighborhood Map",
+      "description": "Make an opt-in map of community resources, markets, or walking stops.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/map/"
+    },
+    {
+      "phase": "Home and community",
+      "title": "Home Inventory",
+      "description": "Keep a record of household items and export a copy with photos.",
+      "status": "Live",
+      "url": "https://homekit.anything-co.workers.dev/inventory/"
+    },
+    {
+      "phase": "Data and small automations",
+      "title": "CSV Bench",
+      "description": "Preview a spreadsheet, filter rows, rename columns, and export a cleaned copy.",
+      "status": "Live",
+      "url": "https://datadesk.anything-co.workers.dev/csv/"
+    },
+    {
+      "phase": "Data and small automations",
+      "title": "Form Logic",
+      "description": "Show follow-up questions based on answers and test the different paths before publishing.",
+      "status": "Live",
+      "url": "https://quickforms.anything-co.workers.dev/"
+    },
+    {
+      "phase": "Data and small automations",
+      "title": "Chart Postcards",
+      "description": "Turn a small dataset into a chart with a caption and an accessible data table.",
+      "status": "Live",
+      "url": "https://datadesk.anything-co.workers.dev/charts/"
+    },
+    {
+      "phase": "Data and small automations",
+      "title": "Public Status Pages",
+      "description": "Post service updates and show incident history on a shareable page.",
+      "status": "Live",
+      "url": "https://creative.anything-co.workers.dev/status/"
+    },
+    {
+      "phase": "Data and small automations",
+      "title": "Feed Reader",
+      "description": "Follow RSS feeds, group them by topic, and export your subscriptions.",
+      "status": "Live",
+      "url": "https://datadesk.anything-co.workers.dev/feeds/"
+    },
+    {
+      "phase": "Data and small automations",
+      "title": "Webhook Inbox",
+      "description": "Receive test events from apps you control, inspect the data, and clear the example history.",
+      "status": "Live",
+      "url": "https://datadesk.anything-co.workers.dev/hooks/"
+    },
+    {
+      "phase": "Games and experiments",
+      "title": "Arcade Seasons",
+      "description": "Give the existing games themed challenges with practice rounds and collectible completion badges.",
+      "status": "Live",
+      "url": "https://arcade.anything-co.workers.dev/seasons/"
+    },
+    {
+      "phase": "Games and experiments",
+      "title": "Paper Current",
+      "description": "Redirect rivers across a paper map to deliver water to gardens without flooding roads.",
+      "status": "Live",
+      "url": "https://arcade.anything-co.workers.dev/paper/"
+    },
+    {
+      "phase": "Games and experiments",
+      "title": "Midnight Dispatch",
+      "description": "Route a late-night transit network and adapt when stations close.",
+      "status": "Live",
+      "url": "https://arcade.anything-co.workers.dev/dispatch/"
+    },
+    {
+      "phase": "Games and experiments",
+      "title": "Cloud Post",
+      "description": "Deliver letters between floating islands by adjusting cargo weight and catching wind currents.",
+      "status": "Live",
+      "url": "https://arcade.anything-co.workers.dev/cloud/"
+    },
+    {
+      "phase": "Games and experiments",
+      "title": "Museum After Hours",
+      "description": "Match clues to exhibits in a short puzzle mystery that can be played solo or with a friend.",
+      "status": "Live",
+      "url": "https://arcade.anything-co.workers.dev/museum/"
+    },
+    {
+      "phase": "Games and experiments",
+      "title": "Community Level Gallery",
+      "description": "Let people publish and rate levels, with creator previews and a way to report problems.",
+      "status": "Live",
+      "url": "https://arcade.anything-co.workers.dev/gallery/"
+    }
+  ],
+  "comingSoon": "All eight phases have launched. Open any entry to use its tool or play its game.",
+  "roadmapTitle": "Anything Co Expansion Roadmap",
+  "roadmapArchive": [
+    {
+      "title": "Anything Co Games Roadmap",
+      "archivedAt": "2026-12-11",
+      "entries": [
+        {
+          "title": "Anything Co Arcade",
+          "description": "Build a games hub with quick loading, touch and keyboard controls, and clear accessibility settings.",
+          "status": "Live"
+        },
+        {
+          "title": "Tile Trail",
+          "description": "Solve compact grid puzzles by drawing one continuous route through checkpoints.",
+          "status": "Live"
+        },
+        {
+          "title": "Orbit Courier",
+          "description": "Steer a courier ship through short obstacle courses using gravity and a limited fuel supply.",
+          "status": "Live"
+        },
+        {
+          "title": "Pocket Garden",
+          "description": "Grow a little garden across short sessions and unlock plant combinations through simple puzzles.",
+          "status": "Live"
+        },
+        {
+          "title": "Signal Relay",
+          "description": "Give two players different clues and let them solve a code together in a private room.",
+          "status": "Live"
+        },
+        {
+          "title": "Challenge Library",
+          "description": "Add daily challenges, personal bests, and shareable results for released games.",
+          "status": "Live"
+        },
+        {
+          "title": "Level Workshop",
+          "description": "Let players build and share levels once the first puzzle game is stable.",
+          "status": "Live"
+        },
+        {
+          "title": "Playtest and polish",
+          "description": "Use playtest feedback to improve controls, difficulty, performance, audio options, and accessibility.",
+          "status": "Ongoing"
+        }
+      ],
+      "note": "The first four games are live. We’ll use playtests to improve controls, difficulty, and accessibility."
+    },
+    {
+      "title": "What we’re building next",
+      "archivedAt": "2026-12-10",
+      "entries": [
+        {
+          "title": "Live shared workspaces",
+          "description": "Let invited people view and update a club calendar, borrow log, or shared budget together.",
+          "status": "Live"
+        },
+        {
+          "title": "RSVPs and reminders",
+          "description": "Collect event replies, set capacity, and send reminders from Club Calendar.",
+          "status": "Live with calendar reminders"
+        },
+        {
+          "title": "Site Studio templates",
+          "description": "Start with a club, portfolio, events, or neighborhood business layout.",
+          "status": "Live"
+        },
+        {
+          "title": "Custom domains",
+          "description": "Make it possible to connect a domain you already own to a site or storefront.",
+          "status": "Manual setup available"
+        },
+        {
+          "title": "Quick Forms improvements",
+          "description": "Add multiple-choice questions, optional fields, and spreadsheet-friendly export.",
+          "status": "Live"
+        },
+        {
+          "title": "Shop order inbox",
+          "description": "Let shops receive order inquiries and track pickup or fulfillment status.",
+          "status": "Live"
+        },
+        {
+          "title": "One dashboard for your tools",
+          "description": "Find sites, forms, and saved links from one account.",
+          "status": "Bookmarks available"
+        },
+        {
+          "title": "Community ideas board",
+          "description": "Let visitors suggest tools and vote on what they’d use next.",
+          "status": "Live"
+        }
+      ],
+      "note": "We’ll update this plan as new tools take shape."
+    },
+    {
+      "title": "The original Anything Co roadmap",
+      "archivedAt": "2026-12-10",
+      "entries": [
+        {
+          "title": "Anything Co Main Site",
+          "description": "Find our products and see what’s next.",
+          "status": "Now"
+        },
+        {
+          "title": "Quick Pages",
+          "description": "Build and publish a simple page you can share.",
+          "status": "Live"
+        },
+        {
+          "title": "Text Desk",
+          "description": "Clean up and format pasted text.",
+          "status": "Live"
+        },
+        {
+          "title": "Print Fit",
+          "description": "Turn an image into a poster you can print across multiple sheets.",
+          "status": "Live"
+        },
+        {
+          "title": "Fix Log",
+          "description": "Keep a record of repairs, parts, and costs.",
+          "status": "Live"
+        },
+        {
+          "title": "Batch Rename",
+          "description": "Preview and rename a group of files at once.",
+          "status": "Live"
+        },
+        {
+          "title": "Club Calendar",
+          "description": "Share a schedule for a club or team.",
+          "status": "Live"
+        },
+        {
+          "title": "What Changed?",
+          "description": "Compare two versions of a document.",
+          "status": "Live"
+        },
+        {
+          "title": "Borrow Log",
+          "description": "Track what you lent out and when it’s due.",
+          "status": "Live"
+        },
+        {
+          "title": "Budget Split",
+          "description": "Split shared expenses and see who owes whom.",
+          "status": "Live"
+        },
+        {
+          "title": "Quick Forms",
+          "description": "Publish a form and export the responses.",
+          "status": "Live"
+        },
+        {
+          "title": "Business Lineup",
+          "description": "Tools for restaurants, convenience stores, mechanic shops, and more.",
+          "status": "Live"
+        }
+      ],
+      "note": "More coming soon as we plan future tools."
+    }
+  ]
+}

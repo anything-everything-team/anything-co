@@ -1,0 +1,3 @@
+.publication article{padding:14px;background:var(--ac-surface);border:1px solid var(--ac-line);border-radius:10px}.publication p{white-space:pre-wrap}.publication img{width:min(100%,620px);max-height:550px;object-fit:contain;display:block}
+@media print{.publication article{break-inside:avoid;background:white;color:black}.publication{width:100%}}
+.neighborhood-frame{border:1px solid var(--ac-line);border-radius:10px;width:100%;min-height:410px;margin:12px 0;background:white}

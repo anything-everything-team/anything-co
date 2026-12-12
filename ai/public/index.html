@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+  <title>Anything AI · Anything Co</title>
+  <meta name="description" content="Write, summarize, brainstorm, and make plans with Anything AI. Open a new chat or choose a tool to get started.">
+  <meta name="theme-color" content="#163f34">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="overlay" hidden></div>
+  <aside id="rail" aria-label="Chat navigation">
+    <div class="identity"><a href="/" aria-label="Anything AI home"><img src="/mark.svg" alt="" width="38" height="38">Anything AI</a><button class="icon" id="closeNav" aria-label="Collapse sidebar" title="Collapse sidebar" data-icon="panel"></button></div>
+    <button id="new" class="create"><span data-icon="plus"></span>New chat<kbd>⌘ K</kbd></button>
+    <nav aria-label="My tools">
+      <button id="search" data-icon="search">Search chats</button>
+      <button id="library" data-icon="grid">All tools</button>
+      <button id="favorites" data-icon="bookmark">Saved answers</button>
+    </nav>
+    <div class="history-head"><span>Recent chats</span><button class="icon" id="manage" aria-label="Manage chats" title="Manage chats" data-icon="dots"></button></div>
+    <div id="recent"></div>
+    <footer>
+      <a href="https://office.anything-co.workers.dev/" data-icon="office">Office<span data-icon="external"></span></a>
+      <a href="https://main.anything-co.workers.dev/" data-icon="globe">Anything Co<span data-icon="external"></span></a>
+      <button id="settings" data-icon="settings">Settings</button>
+    </footer>
+  </aside>
+  <main>
+    <header>
+      <button class="icon" id="openNav" aria-label="Open sidebar" title="Open sidebar" data-icon="panel"></button>
+      <button id="provider" aria-label="AI provider details"><span class="dot"></span><span id="model">Anything AI</span><span data-icon="down"></span></button>
+      <div class="right">
+        <button id="temporary" data-icon="ghost" aria-pressed="false" title="Start a temporary chat"><span>Temporary</span></button>
+        <button id="theme" class="icon" aria-label="Switch color theme" title="Switch color theme"></button>
+      </div>
+    </header>
+    <section id="space">
+      <div id="welcome">
+        <img src="/meadow.svg" alt="" class="meadow" width="464" height="172">
+        <h1>What can I help you with?</h1>
+      </div>
+      <div id="conversation" hidden tabindex="0" aria-label="Conversation"><div id="messages"></div></div>
+      <div id="bottom">
+        <form id="composer">
+          <div id="mode" hidden></div>
+          <textarea id="input" rows="2" aria-label="Your message" maxlength="12000" placeholder="Ask anything, or paste text to get started…"></textarea>
+          <div id="controls">
+            <input id="file" hidden type="file" accept=".txt,.csv,.md,.json,.log,.srt,.vtt,text/plain,text/markdown,text/csv,application/json">
+            <button class="icon attach" type="button" id="attach" title="Insert a text file" aria-label="Insert a text file" data-icon="plus"></button>
+            <button type="button" id="tools" data-icon="sliders">Tools</button>
+            <span id="count"></span>
+            <button type="submit" id="send" class="icon" title="Send message" aria-label="Send message" data-icon="up"></button>
+          </div>
+        </form>
+        <div id="error" role="alert" hidden></div>
+        <div id="suggestions" aria-label="Quick tools"></div>
+        <div id="details" hidden></div>
+      </div>
+    </section>
+    <div id="notice"><span id="privacy"></span> <button id="about">Learn more</button></div>
+  </main>
+  <dialog id="modal" aria-labelledby="heading">
+    <div class="dialog-title"><h2 id="heading"></h2><button id="close" aria-label="Close dialog" class="icon" data-icon="x"></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+:root{font:17px system-ui,sans-serif;background:#edf0fa;color:#1b2240}*{box-sizing:border-box}body{margin:0}header,main{width:min(1100px,calc(100% - 36px));margin:auto}
+header{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid #c4cbe2}a{color:inherit;text-underline-offset:4px}header a:first-child{font-weight:800;text-decoration:none}
+main{padding:50px 0}h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.08em;line-height:1;margin:0}.intro{margin:14px 0 28px;color:#484f70}
+.layout{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:16px}section{border:1px solid #c4cbe2;border-radius:16px;padding:20px;background:white}
+label,h2{font-weight:750;font-size:1rem}h2{margin:16px 0 9px}h2:first-child{margin-top:0}
+textarea{display:block;width:100%;margin-top:9px;padding:12px;border:1px solid #959fbe;border-radius:9px;color:inherit;resize:vertical;font:1rem/1.5 ui-monospace,monospace}
+button{font:inherit;font-size:.9rem;font-weight:650;border:1px solid #7d8ab4;border-radius:8px;padding:7px 10px;background:#f4f5fc;color:#1b2240;cursor:pointer;margin:0 4px 5px 0}button:hover{background:#e2e7ff}button:disabled{opacity:.5;cursor:default}
+.actions{margin-top:15px}#copy{background:#27366d;color:white}#counts,#status{color:#484f70;font-size:.88rem}#counts{margin:10px 0 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding-top:35px}}
+.layout{grid-template-columns:minmax(220px,1fr) minmax(0,2fr)}input,select{display:block;width:100%;margin:5px 0 16px;font:inherit}canvas{display:block;width:100%;height:auto;border:1px solid #909ab8;background:white}.tiles{display:grid;grid-template-columns:repeat(var(--columns,1),minmax(0,1fr));gap:5px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}}
+@media print{html,body,main{margin:0!important;padding:0!important;width:auto!important;background:white!important}header,h1,.intro,.settings,.screen-only{display:none!important}.layout,.tiles{display:block}.preview{border:0;margin:0;padding:0}.tiles canvas{border:0;width:var(--print-width);height:var(--print-height);break-after:page;break-inside:avoid}.tiles canvas:last-child{break-after:auto}}

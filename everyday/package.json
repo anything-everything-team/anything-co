@@ -1,0 +1,1 @@
+{"name":"anything-co-everyday","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"esbuild":"0.28.2","fflate":"0.8.4","pdf-lib":"1.17.1","qrcode":"1.5.4"}}

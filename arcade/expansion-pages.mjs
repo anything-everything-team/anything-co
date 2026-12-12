@@ -1,0 +1,15 @@
+import {mkdir,writeFile} from "node:fs/promises"
+const games=[
+ ["paper","Paper Current","Turn river tiles to water the gardens. Keep the road dry.","puzzle",'<p>Click a river tile to rotate it clockwise. Water flows through matching openings from the spring.</p><p>Send water to every garden without letting it reach the road. A restart resets the same board.</p>'],
+ ["dispatch","Midnight Dispatch","Keep late-night passengers moving when stations close.","management",'<p>Choose a station and dispatch a shuttle. A shuttle picks up riders there and reaches the center in two turns.</p><p>You have two shuttles. Advance turns to handle new arrivals. Deliver enough riders before the last turn.</p>'],
+ ["cloud","Cloud Post","Deliver mail across islands using wind and a limited supply of lift.","strategy",'<p>Pick a cargo load, then use the flight controls to move between islands. Wind can push you east or west.</p><p>Land on an island long enough to make its delivery. Return to the post office before lift runs out.</p>'],
+ ["museum","Museum After Hours","Match clues to exhibits and solve short puzzles solo or with a friend.","mystery",'<p>Read both sets of clues and choose which object belongs in each exhibit. A choice can only be used once.</p><p>Split the clues with a friend using the Player A and Player B tabs. Both use the same case number.</p>'],
+ ["seasons","Arcade Seasons","Play the current seasonal Tile Trail boards and earn browser badges.","challenge",'<p>Finish any seasonal board to earn its badge in this browser. Seasonal boards are deterministic, so everyone gets the same ones.</p>'],
+ ["gallery","Community Level Gallery","Publish and play community-built Tile Trail levels.","workshop",'<p>Use the workshop to draw and test a level, then paste its playable link here. Anyone can open a published level or report a problem.</p>']
+]
+for(const [route,title,intro,,how] of games){
+ await mkdir("public/"+route,{recursive:true})
+ await writeFile("public/"+route+"/index.html",`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${title} · Anything Co Arcade</title><link rel="stylesheet" href="/style.css"><link rel="icon" href="/logo.png"><script src="/${route}.js" type="module"></script></head>
+ <body><a class="skip" href="#main">Skip to game</a><header class="wrap masthead"><a class="brand" href="/"><img src="/logo.png" alt="">Anything Co Arcade</a><nav aria-label="Arcade"><a href="/#games">All games</a><a href="/challenges/">Challenges</a></nav></header>
+ <main class="wrap play" id="main"><h1>${title}</h1><p class="intro">${intro}</p><div class="play-grid"><section id="stage" class="stage" aria-label="${title}"></section><aside id="side" class="side"><h2>How to play</h2>${how}<div class="actions"><label><input id="sound" type="checkbox"> Sound</label></div></aside></div></main><footer class="wrap footer"><a href="/">Back to the arcade</a><a href="https://main.anything-co.workers.dev/">Anything Co</a></footer></body></html>`)
+}

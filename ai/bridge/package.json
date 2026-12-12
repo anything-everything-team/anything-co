@@ -1,0 +1,19 @@
+{
+  "name": "anything-ai-codebuff-bridge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@codebuff/sdk": "0.10.7"
+  },
+  "overrides": {
+    "@ai-sdk/provider-utils": "3.0.30",
+    "ai": "5.0.222"
+  }
+}

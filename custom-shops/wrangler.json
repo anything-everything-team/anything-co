@@ -1,0 +1,31 @@
+{
+  "name": "shops",
+  "account_id": "f1686cae3c9a6359a8db7ce12052cbed",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "customshops-data",
+      "migrations_dir": "migrations",
+      "database_id": "d19af6fa-adf1-4b50-814b-07da328d5e41"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "WRITES",
+      "namespace_id": "43003",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}
